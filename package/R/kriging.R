@@ -49,7 +49,8 @@ semivarmod <- function(h,lsnr,model='spherical'){
 #' @param fit logical. If \code{TRUE}, returns the sill, nugget and
 #'     range.
 #' @param model the parametric model to fit to the empirical
-#'     semivariogram (only used if \code{fit=TRUE}).
+#'     semivariogram (only used if \code{fit=TRUE}). One of
+#'     \code{'spherical'}, \code{'exponential'} or \code{'gaussian'}.
 #' @param ... optional arguments to be passed on to the generic
 #'     \code{plot} function
 #' @return returns a list with the estimated semivariances at
@@ -62,14 +63,16 @@ semivarmod <- function(h,lsnr,model='spherical'){
 semivariogram <- function(x,y,z,bw=NULL,nb=13,plot=TRUE,fit=TRUE,
                           model=c('spherical','exponential','gaussian'),
                           ...){
+    model <- match.arg(model)
     d <- as.matrix(stats::dist(cbind(x,y)))
     if (is.null(bw)){
         N <- length(z)
         bw <- stats::quantile(d,probs=min(1,2/N))
     }
     sv <- rep(NA,nb)
+    pairs <- upper.tri(d) # count each pair of samples once, excluding self-pairs
     for (i in 1:nb){
-        ij <- which((d>=((i-1)*bw)) & d<(i*bw),arr.ind=TRUE)
+        ij <- which(pairs & (d>=((i-1)*bw)) & d<(i*bw),arr.ind=TRUE)
         if (any(ij)) sv[i] <- mean((z[ij[,1]]-z[ij[,2]])^2)/2
     }
     h <- bw*((1:nb)-1/2) # lag
@@ -112,9 +115,11 @@ semivariogram <- function(x,y,z,bw=NULL,nb=13,plot=TRUE,fit=TRUE,
 #'     points at which the \code{z}-values are to be evaluated.
 #' @param yi scalar or vector with the \code{y}-coordinates of the
 #'     points at which the \code{z}-values are to be evaluated.
-#' @param svm output of the \code{\link{semivariogram}} function, a
-#'     3-element vector with the sill, nugget and range of the
-#'     semivariogram fit.
+#' @param svm output of the \code{\link{semivariogram}} function,
+#'     i.e. a list containing (among other things) the name of the
+#'     semivariogram model (item \code{model}) and a 3-element vector
+#'     with the sill, nugget and range of the semivariogram fit (item
+#'     \code{snr}).
 #' @param grid logical. If \code{TRUE}, evaluates the kriging
 #'     interpolator along a regular grid of values defined by
 #'     \code{xi} and \code{yi}.
@@ -122,7 +127,9 @@ semivariogram <- function(x,y,z,bw=NULL,nb=13,plot=TRUE,fit=TRUE,
 #'     kriging estimate.
 #' @return either a vector (if \code{grid=FALSE}) or a matrix (if
 #'     \code{grid=TRUE}) of kriging interpolations. In the latter
-#'     case, values that are more than 10\% out of the data range are
+#'     case, the matrix has \code{length(xi)} rows and
+#'     \code{length(yi)} columns, and grid points that fall more than
+#'     5\% of the data range outside the convex hull of the data are
 #'     given \code{NA} values.
 #' @examples
 #' data(meuse,package='geostats')
@@ -173,8 +180,7 @@ kriging <- function(x,y,z,xi,yi,svm,grid=FALSE,err=FALSE){
             vzi[i] <- Y %*% L
     }
     if (grid){
-        Ni <- length(xi)
-        out <- matrix(vzi,Ni,Ni)
+        out <- matrix(vzi,length(xi),length(yi))
     } else {
         out <- vzi
     }

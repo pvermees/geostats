@@ -24,9 +24,11 @@ PCA2D <- function(X,
     # set up the 4-panel plot:
     graphics::par(mfrow=c(2,2),mar=c(5,5,1,1),xpd=TRUE)
     # initialise the 1st panel:
-    rx <- range(X[,'a'],CL[,1]) # range of x-values
-    ry <- range(X[,'b'],CL[,2]) # range of y-values
-    graphics::plot(rx,ry,type='n',asp=1,xlab='a',ylab='b')
+    rx <- range(X[,1],CL[,1]) # range of x-values
+    ry <- range(X[,2],CL[,2]) # range of y-values
+    lab <- colnames(X)
+    if (is.null(lab)) lab <- c('a','b')
+    graphics::plot(rx,ry,type='n',asp=1,xlab=lab[1],ylab=lab[2])
     graphics::legend('topright',legend='i',bty='n')
     graphics::text(X,labels=1:nr)
     # draw the line marking the 1st PC:

@@ -62,7 +62,7 @@ NULL
 
 #' earthquake data
 #'
-#' Dataset of 20000 earthquakes between 2017 and 2000, downloaded from
+#' Dataset of 20000 earthquakes between 2017 and 2020, downloaded from
 #' the USGS earthquake database
 #' (\url{https://earthquake.usgs.gov/earthquakes/search/}).
 #' 
@@ -279,7 +279,7 @@ NULL
 #' @examples
 #' data(pebbles,package='geostats')
 #' circle.plot(pebbles,degrees=TRUE)
-#' m <- meanangle(pebbles,option=0,orientation=TRUE)
+#' m <- meanangle(pebbles,option=0,degrees=TRUE,orientation=TRUE)
 #' circle.points(m,degrees=TRUE,pch=22,bg='white')
 NULL
 
@@ -302,8 +302,10 @@ NULL
 #'
 #' Ten paired strike and dip measurements (in degrees), drawn from a
 #' von Mises - Fisher distribution with mean vector
-#' \eqn{\mu=\{-1,-1,1\}/\sqrt{3}} and concentration parameter
-#' \eqn{\kappa=100}.
+#' \eqn{\mu=\{1,1,1\}/\sqrt{3}} (i.e. a strike of 315 degrees and
+#' a dip of 35.3 degrees, using the coordinate convention of the
+#' \code{option=2} setting of \code{\link{meanangle}}) and
+#' concentration parameter \eqn{\kappa=100}.
 #' 
 #' @name fault
 #' @docType data

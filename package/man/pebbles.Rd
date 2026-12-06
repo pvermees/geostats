@@ -10,7 +10,7 @@ Orientations (in degrees) of 20 pebbles.
 \examples{
 data(pebbles,package='geostats')
 circle.plot(pebbles,degrees=TRUE)
-m <- meanangle(pebbles,option=0,orientation=TRUE)
+m <- meanangle(pebbles,option=0,degrees=TRUE,orientation=TRUE)
 circle.points(m,degrees=TRUE,pch=22,bg='white')
 }
 \keyword{data}

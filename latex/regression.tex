@@ -187,7 +187,7 @@ it to a hypothesis test anyway:
 
   \noindent where the observed value is marked in italics.
   
-\item We will use a confidence level $\alpha = 0.05$.
+\item We will use a significance level $\alpha = 0.05$.
 
 \item Marking the two-sided rejection region in bold:
   
@@ -195,7 +195,7 @@ it to a hypothesis test anyway:
     \begin{tabular}{c|c@{\gap}c@{\gap}c@{\gap}c@{\gap}
         c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c}
       $t$ & \textbf{-3.14} & \textbf{-2.45} & -1.94 & -1.44 & -0.72 &
-      0 & 0.72 & 1.44 & 1.94 & \textbf{2.44} &
+      0 & 0.72 & 1.44 & 1.94 & \textbf{2.45} &
       \textbf{3.14} & \textbf{\emph{13.98}}\\
       $P(t<T)$ & \textbf{0.01} & \textbf{0.025} & 0.05 & 0.1 & 0.25 &
       0.5 & 0.75 & 0.9 & 0.95 & 0.975 & 0.99 & \emph{0.9999958}\\
@@ -205,7 +205,7 @@ it to a hypothesis test anyway:
     \end{tabular}
   \end{center}
 
-  The rejection region consists of all $|t|>{2.40}$.
+  The rejection region consists of all $|t|>{2.45}$.
 
 \item The observed value of $t=13.98$ clearly falls inside the
   rejection region, so $H_0$ is rejected.
@@ -228,7 +228,7 @@ it to a hypothesis test anyway:
 
 Now that we have convinced ourselves that the correlation is
 significant, we can try to fit a line through the data. In order to
-find the best possible fit, we first need to define what we need with
+find the best possible fit, we first need to define what we mean by
 `best'. There are many ways to do this, but the most common of these
 is the method of least squares.
 
@@ -280,8 +280,8 @@ directly by taking the partial derivatives of Equation~\ref{eq:ss}
 w.r.t. $\beta_0$ and $\beta_1$ and setting them to zero:
 \begin{equation}
 \begin{cases}
-    \frac{\partial ss}{\partial\beta_0} = 2 \sum(y_i - \beta_0 - \beta_1 x_i) = 0\\
-    \frac{\partial ss}{\partial\beta_1} = 2 \sum(y_i - \beta_0 - \beta_1 x_i) x_i = 0
+    \frac{\partial ss}{\partial\beta_0} = -2 \sum(y_i - \beta_0 - \beta_1 x_i) = 0\\
+    \frac{\partial ss}{\partial\beta_1} = -2 \sum(y_i - \beta_0 - \beta_1 x_i) x_i = 0
 \end{cases}
 \end{equation}
 
@@ -347,20 +347,21 @@ distributed \emph{with zero mean}:
 In that case, we can estimate $\beta_0$ and $\beta_1$ by maximising
 the (log-)likelihood, in exactly the same fashion as the maximum
 likelihood estimation algorithm of Section~\ref{sec:normalparameters}
-and Equation~\ref{eq:Lnorm}
+and Equation~\ref{eq:Lnorm}. Define $\mathcal{L}_i$ as the likelihood
+of the paramters for the $i$\textsuperscript{th} data point:
 \begin{equation}
-  \mathcal{L}(\beta_0,\beta_1,\sigma|\{x_1,y_1\},\ldots,\{x_n,y_n\}) =
-  \prod\limits_{i=1}^{n}\frac{1}{\sigma\sqrt{2\pi}}
+  \mathcal{L}_i(\beta_0,\beta_1,\sigma|\{x_i,y_i\}) =
+  \frac{1}{\sigma\sqrt{2\pi}}
   \exp\!\left[-\frac{\epsilon_i^2}{2\sigma^2}\right]
   \label{eq:Lregression}
 \end{equation}
 
-Minimising Equation \ref{eq:ss} is equivalent to maximising Equation
-\ref{eq:Lregression}:
+\noindent then minimising Equation \ref{eq:ss} is equivalent to 
+maximising Equation \ref{eq:Lregression}:
 \begin{equation}
 \begin{split}
-\underset{\beta_0,\beta_1}{\max}\left[\prod_{i=1}^n \mathcal{L}\right] = &
-\underset{\beta_0,\beta_1}{\max}\left[\sum_{i=1}^n \ln\mathcal{L}\right] =
+\underset{\beta_0,\beta_1}{\max}\left[\prod_{i=1}^n \mathcal{L}_i\right] = &
+\underset{\beta_0,\beta_1}{\max}\left[\sum_{i=1}^n \ln\mathcal{L}_i\right] =
 \underset{\beta_0,\beta_1}{\max}\left[\ln\!\left(\frac{1}{\sigma\sqrt{2\pi}}\right)-\sum_{i=1}^n\left(\frac{\epsilon_i^2}{2\sigma^2}\right)\right] \\
 = & \underset{\beta_0,\beta_1}{\max}\left[-\sum_{i=1}^n\epsilon_i^2\right] = 
 \underset{\beta_0,\beta_1}{\min}\left[\sum_{i=1}^{n} \epsilon_i^2\right] = \underset{\beta_0,\beta_1}{\min}(ss)
@@ -391,7 +392,7 @@ proceeds as in Section~\ref{sec:FisherInformation}:
         \frac{\partial^2{\mathcal{LL}}}{\partial{\beta_1^2}}
       \end{array}
       \right]^{-1} \\
-    & = -\left(\frac{1}{\sigma^2}
+    & = -\left(-\frac{1}{\sigma^2}
     \left[
       \begin{array}{@{}cc@{}}
         n & \sum_{i=1}^{n}x_i \\
@@ -504,10 +505,10 @@ Three mistakes are commonly made in regression analysis:
   of linear regression. When presented with a multivariate dataset
   (e.g. the concentration of $n$ chemical species in $m$ samples), it
   is common practice in exploratory data analysis to plot all pairs of
-  variables against each other in an $n\times{m}$ grid of scatter
+  variables against each other in an $n\times{n}$ grid of scatter
   plots. When doing this it is inevitable that some of these pairs
   exhibit a statistically significant correlation.
-
+  
 \noindent\begin{minipage}[t][][b]{\linewidth}
 \includegraphics[width=\textwidth]{../figures/regression-p-hacking.pdf}
 \captionof{figure}{18 scatter plots of bivariate random uniform data,

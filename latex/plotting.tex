@@ -116,7 +116,7 @@ be visualised as bar charts or histograms.
 \item\textbf{Ordinal} data are a special type of categorical data, in
   which the classes are \emph{ordered} but the distances between them
   are either irregular or unknown. Geological examples of ordinal
-  quantities include Moh's hardness scale; metamorphic grade; and the
+  quantities include Mohs hardness scale; metamorphic grade; and the
   geologic timescale (Figure~\ref{fig:discrete}.b).
 
 \item\textbf{Count} data are a special type of ordinal data in which
@@ -302,7 +302,7 @@ $\ast$''. Applying this method to the pH data:
 \begin{minipage}[t][][t]{.7\textwidth}
   \captionof{figure}{Rectangular KDE of the pH data, constructed using
     the same procedure as shown in Figure~\ref{fig:rectangles}, but
-    using a bandwidth $h=0.3276$. To turn the curve into a `density',
+    using a bandwidth $h=0.3291$. To turn the curve into a `density',
     the area under it has been normalised to unity.}
   \label{fig:pHrectKDE}
 \end{minipage}
@@ -336,7 +336,7 @@ Using the Gaussian kernel to plot the pH data:\medskip
 \end{minipage}
 \begin{minipage}[t][][t]{.7\textwidth}
   \captionof{figure}{Gaussian KDE of the pH data, with bandwidth
-    $h=0.3276$. The continuous curve does more justice to the
+    $h=0.3291$. The continuous curve does more justice to the
     continuous data than the discrete step function of
     Figures~\ref{fig:binwidth}, \ref{fig:binpos} or
     \ref{fig:pHrectKDE}.}
@@ -354,12 +354,12 @@ $h$ affect the \emph{smoothness} of the KDE curve:\medskip
 \begin{minipage}[t][][t]{.4\textwidth}
   \captionof{figure}{KDEs of the pH data with a) a kernel bandwidth of
     $h=0.1$; and b) a bandwidth of $h=1$. Using a narrow bandwidth
-    undermooths the data, whereas a wide bandwidth produces an
+    undersmooths the data, whereas a wide bandwidth produces an
     oversmoothed distribution.}
 \end{minipage}
 
 Bandwidth selection is a similar problem to bin width selection.  A
-deeper discussion of this problem falls outside the scope of text.
+deeper discussion of this problem falls outside the scope of this text.
 Suffice it to say that most statistical software (including
 \texttt{R}) use equivalent rules of thumb to Sturges' Rule to set the
 bandwidth.  But these values can be easily overruled by the user.
@@ -452,7 +452,7 @@ interval with the inverse logit transformation:
 \end{minipage}
 \begin{minipage}[t][][t]{.4\textwidth}
   \captionof{figure}{a) KDE of the vegetation data, after applying a
-    logistic transformation.  Note the two horizonal axes.  The top
+    logistic transformation.  Note the two horizontal axes.  The top
     axis marks the transformed values on a linear scale that extends
     from $-\infty$ to $+\infty$. The bottom axis is labelled by the
     actual vegetation values on a non-linear scale that extends from 0
@@ -517,7 +517,7 @@ jumps up by $1/n$ at each of $n$ data points.  The mathematical
 formula for this procedure can be written as:
   
   \begin{equation}
-    F(x) = \sum\limits_{i=1}^{n} I(x_i<x)/n
+    F(x) = \sum\limits_{i=1}^{n} I(x_i\leq{x})/n
     \label{eq:ECDF}
   \end{equation}
  

@@ -95,7 +95,6 @@ gold coins as an example:
 \begin{tabular}{c|ccccc}
   coin \# & 1 & 2 & 3 & 4 & 5 \\ \hline
   density (g/cm\textsuperscript{3}) & 19.09 & 19.17 & 19.31 & 19.07 & 19.18
-  \label{tab:coins}
 \end{tabular}
 \end{center}
 
@@ -178,9 +177,9 @@ Sections~\ref{sec:binomH} and \ref{sec:poishyp}.
 
   \noindent where the observed value is marked in italics.
   
-\item We will use the usual confidence level $\alpha = 0.05$.
+\item We will use the usual significance level $\alpha = 0.05$.
 
-\item Marking the rejection region ($P(T<t)<\alpha$) in bold:
+\item Marking the rejection region ($P(T\leq{t})\leq\alpha$) in bold:
   
   \begin{center}
     \begin{tabular}{c|c@{\gap}c@{\gap}c@{\gap}c@{\gap}
@@ -193,7 +192,7 @@ Sections~\ref{sec:binomH} and \ref{sec:poishyp}.
     \end{tabular}
   \end{center}
 
-  The one-sided rejection region consists of all $t<-2.10$.
+  The one-sided rejection region consists of all $t<-2.13$.
 
 \item Because the observed value of $t=-3.2091$ falls inside the
   rejection region, the null hypothesis is rejected.
@@ -230,8 +229,9 @@ example, consider the following two collections of coins:
   19.09 & 19.17 & 19.31 & 19.07 & 19.18 \\
   density (2\textsuperscript{nd} collection) &
   19.30 & 19.33 & 19.15 & 19.32
-  \label{tab:2setcoins}
 \end{tabular}
+\captionof{table}{Densities of two collections of gold coins.}
+\label{tab:2setcoins}
 \end{center}
 
 The average densities of collection~1 and 2 are 19.164~g/cm$^3$ and
@@ -278,7 +278,7 @@ difference between the two means is significant or not.
   \noindent in which $s[x_1]=0.095$ and $s[x_2]=0.084$ are the
   standard deviations of the first and second coin collection,
   respectively. Plugging the data into equations \ref{eq:t2} and
-  \ref{eq:sp} yields $t=-1.857$.
+  \ref{eq:sp} yields $t=-1.830$.
 
 \item Under $H_0$, Equation~\ref{eq:t2} follows a Student
   t-distribution with $(n_1+n_2-2)$ degrees of freedom\footnote{Two
@@ -290,18 +290,18 @@ difference between the two means is significant or not.
   \begin{center}
     \begin{tabular}{c|c@{\gap}c@{\gap}c@{\gap}c@{\gap}
         c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c}
-      $t$ & -3.00 & -2.36 & -1.89 & \textit{-1.857} & -1.41 & -0.71 &
+      $t$ & -3.00 & -2.36 & -1.89 & \textit{-1.830} & -1.41 & -0.71 &
       0.00 & 0.71 & 1.41 & 1.89 & 2.36 & 3.00 \\ \hline
-      $P(T\leq{t})$ & 0.01 & 0.025 & 0.05 & \textit{0.053} & 0.1 & 0.25 &
+      $P(T\leq{t})$ & 0.01 & 0.025 & 0.05 & \textit{0.055} & 0.1 & 0.25 &
       0.5 & 0.75 & 0.9 & 0.95 & 0.975 & 0.99 \\
-      $P(T\geq{t})$ & 0.99 & 0.975 & 0.95 & \textit{0.947} & 0.9 & 0.75 & 0.5 &
+      $P(T\geq{t})$ & 0.99 & 0.975 & 0.95 & \textit{0.945} & 0.9 & 0.75 & 0.5 &
       0.25 & 0.1 & 0.05 & 0.025 & 0.01
     \end{tabular}
   \end{center}
   
   \noindent where the observed value is marked in italics.
   
-\item We will use the conventional confidence level $\alpha =
+\item We will use the conventional significance level $\alpha =
   0.05$. But because we are carrying out a two-sided test, we will
   have two cutoff regions marked by $\alpha/2$ and $(1-\alpha/2)$,
   respectively.
@@ -312,20 +312,20 @@ difference between the two means is significant or not.
     \begin{tabular}{c|c@{\gap}c@{\gap}c@{\gap}c@{\gap}
         c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c}
       $t$ & \textbf{-3.00} & \textbf{-2.36} & 
-      -1.89 & \emph{-1.857} & -1.41 & -0.71 & 0.00 & 0.71 & 1.41 & 1.89 &
+      -1.89 & \emph{-1.830} & -1.41 & -0.71 & 0.00 & 0.71 & 1.41 & 1.89 &
       \textbf{2.36} & \textbf{3.00} \\ \hline
       $P(T\leq{t})$ & \textbf{0.01} & \textbf{0.025} &
-      0.05 & \textit{0.053} & 0.1 & 0.25 &
+      0.05 & \textit{0.055} & 0.1 & 0.25 &
       0.5 & 0.75 & 0.9 & 0.95 & 0.975 & 0.99 \\
-      $P(T\geq{t})$ & 0.99 & 0.975 & 0.95 & \textit{0.947} & 0.9 & 0.75 & 0.5 &
+      $P(T\geq{t})$ & 0.99 & 0.975 & 0.95 & \textit{0.945} & 0.9 & 0.75 & 0.5 &
       0.25 & 0.1 & 0.05 & \textbf{0.025} & \textbf{0.01}
     \end{tabular}
   \end{center}
 
-  The two-sided rejection region consists of all $t<-2.40$ and all
-  $t>{2.40}$.
+  The two-sided rejection region consists of all $t<-2.36$ and all
+  $t>{2.36}$.
 
-\item Because the observed value of $t=-1.857$ falls outside the
+\item Because the observed value of $t=-1.830$ falls outside the
   rejection region, we cannot reject the null hypothesis.
 
 \end{enumerate}
@@ -337,14 +337,14 @@ difference between the two means is significant or not.
   \captionof{figure}{a) PDF and b) CDF of a t-distribution with 7
     degrees of freedom. The two-sided rejection region (for
     $\alpha=0.05$) is marked in black. The vertical dashed line marks
-    the observed value of $t=-1.857$ and plots outside the rejection
+    the observed value of $t=-1.830$ and plots outside the rejection
     region. Therefore the test does not allow us to conclude that
     $\mu_1\neq\mu_2$. }
   \label{fig:2samplettest}
 \end{minipage}
 
 \section{Confidence intervals}
-\label{eq:tconf}
+\label{sec:tconf}
 
 Section~\ref{sec:t} introduced a powerful way to test whether the mean
 of a sample was equal to a particular value, or to the mean of another
@@ -441,13 +441,13 @@ Evaluating $t_{df,0.975}$ for different values of $df$:
   \begin{tabular}{c|c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c
       @{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c}
     $df$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 30 & 100 & 1000 \\
-    $t_{df,0.975}$ &  12.710 & 4.303 & 3.182 & 2.776 & 2.571 &
+    $t_{df,0.975}$ &  12.706 & 4.303 & 3.182 & 2.776 & 2.571 &
     2.447 & 2.365 & 2.306 & 2.262 & 2.228 & 2.042 & 1.984 & \textbf{1.962}
   \end{tabular}
 \end{center}
 
-For large sample sizes, the 95\% percentile of the t-distribution is
-the same as the 95\% percentile of the normal distribution ($=1.962$,
+For large sample sizes, the 97.5\% percentile of the t-distribution is
+the same as the 97.5\% percentile of the normal distribution ($=1.960$,
 see Section~\ref{sec:normalproperties}). In this case
 Equation~\ref{eq:tci} simplifies to approximately
 \[
@@ -598,7 +598,7 @@ Applying the $\chi^2$-test to the earthquake data:
 
   \noindent where the observed value is marked in italics.
   
-\item We will use an $\alpha = 0.05$ confidence level.
+\item We will use an $\alpha = 0.05$ significance level.
 
 \item We are only interested in the upper tail of the null
   distribution, because it represents sample distributions that are
@@ -684,7 +684,7 @@ expected counts of each cell in the contingency table should be:
 
 For example, the expected number of quartz grains in sample~A would be
 \[
-\frac{41\times35}{123}=11.7
+\frac{41\times35}{123}=11.67
 \]
 
 Applying this formula to the whole table, the expected counts are
@@ -692,8 +692,8 @@ Applying this formula to the whole table, the expected counts are
 \begin{center}
   \begin{tabular}{r|cccc}
 lithology & quartz & plagioclase & alkali feldspar & lithics \\ \hline
-sample A & 11.7 & 5.67 & 5.33 & 18.3 \\
-sample B & 23.3 & 11.30 & 10.70 & 36.7
+sample A & 11.67 & 5.67 & 5.33 & 18.33 \\
+sample B & 23.33 & 11.33 & 10.67 & 36.67
   \end{tabular}
   \captionof{table}{Expected grain counts for two sedimentary samples.}
   \label{tab:expectedclasts}
@@ -722,10 +722,10 @@ the one-sample case of Section~\ref{sec:chi2}:
   \begin{equation}
     \begin{split}
       \chi^2 = &
-      \frac{(10-11.7)^2}{11.7} + \frac{(5-5.67)^2}{5.67} +
-      \frac{(6-5.33)^2}{5.33} + \frac{(20-18.3)^2}{18.3} + \\
-      & \frac{(25-23.3)^2}{23.3} + \frac{(12-11.30)^2}{11.30} +
-      \frac{(10-10.70)^2}{10.70} + \frac{(35-36.7)^2}{36.7} = 0.86
+      \frac{(10-11.67)^2}{11.67} + \frac{(5-5.67)^2}{5.67} +
+      \frac{(6-5.33)^2}{5.33} + \frac{(20-18.33)^2}{18.33} + \\
+      & \frac{(25-23.33)^2}{23.33} + \frac{(12-11.33)^2}{11.33} +
+      \frac{(10-10.67)^2}{10.67} + \frac{(35-36.67)^2}{36.67} = 0.83
     \end{split}
   \end{equation}
 
@@ -736,7 +736,7 @@ the one-sample case of Section~\ref{sec:chi2}:
   \begin{center}
     \begin{tabular}{c|c@{\gap}c@{\gap}c@{\gap}c@{\gap}
         c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c}
-      $\chi^2$ & 0.115 & 0.216 & 0.352 & 0.584 & \textit{0.86} &
+      $\chi^2$ & 0.115 & 0.216 & 0.352 & 0.584 & \textit{0.83} &
       1.21 & 2.37 & 4.11 & 6.25 & 7.81 & 9.35 & 11.3 \\ \hline
       $P(X\leq{\chi^2})$ & 0.01 & 0.025 & 0.05 & 0.1 & \textit{0.157} &
       0.25 & 0.5 & 0.75 & 0.9 & 0.95 & 0.975 & 0.99 \\
@@ -747,14 +747,14 @@ the one-sample case of Section~\ref{sec:chi2}:
 
   \noindent where the observed value is marked in italics.
   
-\item The confidence level $\alpha = 0.05$.
+\item The significance level $\alpha = 0.05$.
 
 \item Marking the rejection region in bold:
   
   \begin{center}
     \begin{tabular}{c|c@{\gap}c@{\gap}c@{\gap}c@{\gap}
         c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c@{\gap}c}
-      $\chi^2$ & 0.115 & 0.216 & 0.352 & 0.584 & \textit{0.86} &
+      $\chi^2$ & 0.115 & 0.216 & 0.352 & 0.584 & \textit{0.83} &
       1.21 & 2.37 & 4.11 & 6.25 & \textbf{7.81} &
       \textbf{9.35} & \textbf{11.3} \\ \hline
       $P(X\geq{\chi^2})$ & 0.99 & 0.975 & 0.95 & 0.9 & \textit{0.843} & 
@@ -765,7 +765,7 @@ the one-sample case of Section~\ref{sec:chi2}:
 
   The one-sided rejection region consists of all $\chi^2>{7.81}$.
 
-\item Because the observed value of $\chi^2=0.86$ falls outside this
+\item Because the observed value of $\chi^2=0.83$ falls outside this
   region, we cannot reject the null hypothesis.
 
 \end{enumerate}
@@ -776,10 +776,11 @@ the one-sample case of Section~\ref{sec:chi2}:
 \begin{minipage}[t][][t]{.4\textwidth}
   \captionof{figure}{a) PDF and b) CDF of the $\chi^2$-distribution
     with 3 degrees of freedom. The rejection region is marked in
-    black.  The observed value ($\chi^2=0.86$) is shown as a vertical
+    black.  The observed value ($\chi^2=0.83$) is shown as a vertical
     dashed line.  It plots outside the rejection region, indicating
-    that the histogram of the data falls within the expected range of
-    the hypothesised (Poisson) distribution.  }
+    that the observed counts fall within the expected range of
+    sampling variability if samples A and B have the same
+    composition.  }
   \label{fig:chi22}
 \end{minipage}
 
@@ -843,8 +844,8 @@ The first sample is identical to the predicted distribution
 
 Let us carry out a similar experiment to
 Section~\ref{sec:contingency}, but instead of counting a few
-sedimentary clasts by hand, we task a machine to classify $\sim$10,000
-grains of sand by image recognition:
+sedimentary clasts by hand, we task a machine to classify $\sim$100,000
+grains of sand per sample by image recognition:
 
 \begin{center}
   \begin{tabular}{r|cccc}
@@ -919,7 +920,7 @@ let us carry out a two-sample $\chi^2$-test to be sure.
 
   \noindent where the observed value is marked in italics.
   
-\item The confidence level $\alpha = 0.05$.
+\item The significance level $\alpha = 0.05$.
 
 \item Marking the rejection region in bold:
   
@@ -953,7 +954,7 @@ with sample size.\medskip
 With more than 100,000 counts per sample, it is not surprising that
 the $\chi^2$-test is able to detect even the tiniest difference
 between samples A and B.  In comparison, the two samples of
-Section~\ref{sec:contingency} only contain 41 and 82 samples,
+Section~\ref{sec:contingency} only contain 41 and 82 grains,
 respectively. Consequently, it is more difficult to detect a small
 difference in composition between them.\medskip
 
@@ -1091,7 +1092,7 @@ the following arrangements:
     $A_2$ & $A_3$ & $A_4$ & $A_5$ \\
     arrangement 2: & $B_2$ & $B_1$ & $B_3$ & $B_4$ & $A_1$ &
     $A_2$ & $A_3$ & $A_4$ & $A_5$ \\
-    arrangement 2: & $B_1$ & $B_2$ & $B_3$ & $B_4$ & $A_2$ &
+    arrangement 3: & $B_1$ & $B_2$ & $B_3$ & $B_4$ & $A_2$ &
     $A_1$ & $A_3$ & $A_4$ & $A_5$ \\
     etc. & & & & & & & & & 
   \end{tabular}
@@ -1156,7 +1157,8 @@ example of table~\ref{tab:2setcoins}:
     \end{tabular}
   \end{center}
 
-  \noindent where tied values have been given an average rank. The
+  \noindent where tied values would have been given an average rank
+  (there are no ties in this example). The
   test statistic is then simply the sum of the ranks for the smallest
   sample:
   \begin{equation*}
@@ -1182,7 +1184,7 @@ example of table~\ref{tab:2setcoins}:
 
   \noindent where the observed value is marked in italics.
   
-\item The confidence level $\alpha = 0.05$.
+\item The significance level $\alpha = 0.05$.
 
 \item Marking the two-sided rejection region in bold:
   
@@ -1284,7 +1286,7 @@ The hypothesis test then proceeds as always:
 
   \noindent where the observed value is marked in italics.
   
-\item The confidence level $\alpha = 0.05$.
+\item The significance level $\alpha = 0.05$.
 
 \item Just as for the $\chi^2$-test, we are only interested in the
   upper tail of the null distribution, because only high values of the

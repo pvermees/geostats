@@ -21,12 +21,17 @@
 #'     uncertainties of the X-values, the Y-values, the analytical
 #'     uncertainties of the Y-values, and (optionally) the correlation
 #'     coefficients of the X- and Y-values.
-#' @param alpha cutoff value for confidence intervals.
+#' @param alpha cutoff value for confidence intervals. The
+#'     confidence band around the best fit line and the error
+#'     ellipses of the scatter plot are drawn at a
+#'     \eqn{100(1-\alpha)\%} confidence level.
 #' @param plot logical. If true, creates a scatter plot of the data
 #'     with the best fit line shown on it.
 #' @param fill the fill colour of the error ellipses. For additional
 #'     plot options, use the \code{IsoplotR} package.
-#' @param ... optional arguments for the scatter plot.
+#' @param ... optional arguments for the scatter plot, which are
+#'     passed on to the generic \code{points} function (e.g.,
+#'     \code{pch}, \code{cex} or \code{col}).
 #' @return A two-element list of vectors containing:
 #'
 #'     \describe{
@@ -86,7 +91,7 @@ york <- function(dat,alpha=0.05,plot=TRUE,fill=NA,...){
     out$cov[2,2] <- sb^2
     out$cov[1,2] <- -xbar*sb^2
     out$cov[2,1] <- -xbar*sb^2
-    if (plot) scatterplot(dat,fit=out,fill=fill,...)
+    if (plot) scatterplot(dat,fit=out,alpha=alpha,fill=fill,...)
     invisible(out)
 }
 
@@ -111,7 +116,8 @@ get.york.xy <- function(dat,a,b){
 #' @description Compute the x-y coordinates of an error ellipse.
 #' @param mean two-element vector with the centre of the ellipse
 #' @param cov the \code{2 x 2} covariance matrix of \code{x} and \code{y}
-#' @param alpha confidence level of the ellipse
+#' @param alpha the significance level of the ellipse (e.g.,
+#'     \code{alpha=0.05} produces a 95\% confidence ellipse)
 #' @param n the number of points at which the ellipse is evaluated
 #' @return a two-column matrix of plot coordinates
 #' @examples
@@ -143,7 +149,7 @@ scatterplot <- function(xy,alpha=0.05,show.numbers=FALSE,
                         fill=NA,stroke="black",fit='none',add=FALSE,
                         empty=FALSE, ci.col='gray80',line.col='black',
                         lwd=1,addcolourbar=TRUE,
-                        bg,cex,xlim,ylim,xlab,ylab){
+                        bg=NA,cex,xlim,ylim,xlab,ylab,pch=19,...){
     ns <- nrow(xy)
     if (ncol(xy)==4) xy <- cbind(xy,rep(0,ns))
     colnames(xy) <- c('X','sX','Y','sY','rXY')
@@ -157,7 +163,7 @@ scatterplot <- function(xy,alpha=0.05,show.numbers=FALSE,
     }
     if (!identical(fit,'none')){
         plot_isochron_line(fit,x=seq(xlim[1],xlim[2],length.out=100),
-                           ci.col=ci.col,col=line.col,lwd=lwd)
+                           alpha=alpha,ci.col=ci.col,col=line.col,lwd=lwd)
     }
     graphics::box()
     nolevels <- all(is.na(levels))
@@ -168,14 +174,15 @@ scatterplot <- function(xy,alpha=0.05,show.numbers=FALSE,
             ell <- ellipse(mean=xy[i,c('X','Y')],cov=covmat,alpha=alpha)
             graphics::polygon(ell,col=fill,border=stroke)
             if (show.numbers) graphics::text(xy[i,'X'],xy[i,'Y'],i)
-            else graphics::points(xy[i,'X'],xy[i,'Y'],pch=19,cex=cex)
+            else graphics::points(xy[i,'X'],xy[i,'Y'],pch=pch,cex=cex,bg=bg,...)
         }
     }
 }
 
-plot_isochron_line <- function(fit,x,ci.col='gray80',...){
+plot_isochron_line <- function(fit,x,alpha=0.05,ci.col='gray80',...){
     y <- fit$coef[1]+fit$coef[2]*x
-    e <- sqrt(fit$cov[1,1] + 2*x*fit$cov[1,2] + fit$cov[2,2]*x^2)
+    e <- stats::qnorm(1-alpha/2)*
+        sqrt(fit$cov[1,1] + 2*x*fit$cov[1,2] + fit$cov[2,2]*x^2)
     cix <- c(x,rev(x))
     ciy <- c(y+e,rev(y-e))
     graphics::polygon(cix,ciy,col=ci.col,border=NA)

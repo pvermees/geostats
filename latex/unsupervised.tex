@@ -151,7 +151,7 @@ Figure~\ref{fig:PCA2D1}). This direction accounts for the remaining
 variance of the dataset, separating samples~2 and 3. Projecting the
 three samples on the second principal direction yields a second set of
 principal components, corresponding to the second column of $P$ (PC2
-in Figure~\ref{fig:PCA2D1}). The variance of these numbers is 10,
+in Figure~\ref{fig:PCA2D2}). The variance of these numbers is 10,
 i.e. the second eigenvalue of $\Lambda$.
 
 \noindent\begin{minipage}[t][][b]{.27\textwidth}
@@ -163,7 +163,7 @@ i.e. the second eigenvalue of $\Lambda$.
     as a square, and $1_{2,1}M \pm Q \sqrt{\Lambda}$ as a cross. The
     first principal direction (running from the upper left to the
     lower right) has been stretched by a factor of
-    $\sqrt{\Lambda_2/\Lambda_1} = 3.5$ w.r.t the second principal
+    $\sqrt{\Lambda_1/\Lambda_2} = 3.5$ w.r.t the second principal
     direction, which runs perpendicular to it.\medskip}
   \label{fig:PCA2D1}
 \end{minipage}
@@ -271,7 +271,7 @@ Visualising the PCA results as a biplot:
 States that plot close together (such as West Virginia \& Vermont, or
 Arizona \& New York, etc.)  have similar crime and urbanisation
 statistics.  States that plot at opposite ends of the diagram (such as
-North Dakota \& Florida, or Mississipi \& California) have contrasting
+North Dakota \& Florida, or Mississippi \& California) have contrasting
 crime and/or urbanisation statistics.  The vectors for murder, assault
 and rape all point in approximately the same direction, towards the
 left hand side of the diagram. This tells us that the crimes are all
@@ -317,7 +317,7 @@ Table~\ref{eq:d} has the following properties:
   for example, the distance between sample~2 and itself is zero.
 \item{\bf triangle inequality}: $d[i,j]+d[j,k]\geq{d[i,k]}$; for
   example, the sum of the distance from sample~2 to 1 and the distance
-  from sample~2 to 3 is 19.2 + 6.3 = 25.5~km, which is greater than
+  from sample~2 to 3 is 19.2 + 6.3 = 25.5, which is greater than
   the distance from sample~1 to 3 (19.2).
 \end{enumerate}
 
@@ -345,7 +345,7 @@ cities:
   \begin{tabular}{c|ccccccc}
   &  Athens & Barcelona & Brussels & $\ldots$ & Rome & Stockholm & Vienna \\ \hline
 Athens & 0 & 3313 & 2963 & $\ldots$ & 817 & 3927 & 1991 \\
-Barcelona & 3313 & 0 & 1326 & $\ldots$ & 1460 & 2868 & 1802 \\
+Barcelona & 3313 & 0 & 1318 & $\ldots$ & 1460 & 2868 & 1802 \\
 Brussels & 2963 & 1318 & 0 & $\ldots$ & 1511 & 1616 & 1175 \\
 $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\ddots$ &
 $\vdots$  & $\vdots$ & $\vdots$ \\
@@ -409,7 +409,7 @@ quantified as the \textbf{Stress}:
 \end{equation}
 
 \noindent where $d[i,j]$ is the input distance between objects $i$ and
-$j$ (e.g., the Euclidean distance of Equation~\ref{eq:d}),
+$j$ (e.g., the Euclidean distance of Equation~\ref{eq:euclidean}),
 $\delta[i,j]$ is the fitted distance measured on the MDS
 configuration, and $f$ is a monotonic transformation that essentially
 maps $d[i,j]$ to the same scale as $\delta[i,j]$.  The European city
@@ -622,7 +622,7 @@ species and visualise them on a $3\times{3}$ contingency table:
 
 Table~\ref{tab:kmeansIris} shows that all flowers of the \emph{setosa}
 species were collected in the same group (cluster~1). This is not
-suprising when one considers that, in Figure~\ref{fig:Iris}, the
+surprising when one considers that, in Figure~\ref{fig:Iris}, the
 circle symbols form a distinct group in all the panels. 48 out of 50
 \emph{versicolor} flowers were classified into the second cluster,
 with the remaining two flowers being misclassified into the third

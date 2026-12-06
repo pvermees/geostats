@@ -10,8 +10,9 @@ cantor(n = 5, plot = FALSE, add = FALSE, Y = 0, lty = 1, col = "black", ...)
 \item{n}{an integer value controling the number of recursive
 levels.}
 
-\item{plot}{logical.  If \code{TRUE}, the Cantor set is plotted,
-otherwise a list of breaks and counts is returned.}
+\item{plot}{logical.  If \code{TRUE}, the Cantor set is plotted.
+In either case, the end points of the Cantor line segments are
+returned (invisibly).}
 
 \item{add}{logical (only used if \code{plot=TRUE}). If
 \code{add=FALSE}, then a brand new figure is created; otherwise
@@ -27,7 +28,9 @@ the Cantor set is added to an existing plot.}
 \code{matlines}.}
 }
 \value{
-a square matrix with 0s and 1s.
+a vector of \eqn{2^{n+1}} break points, in which each
+    consecutive pair of values (1st and 2nd, 3rd and 4th, etc.)
+    marks the beginning and end of a line segment of the Cantor set.
 }
 \description{
 Calculates or plots a Cantor set of fractal lines,

@@ -180,7 +180,7 @@ The inverse and determinant of a square matrix:
 \begin{console}
 > mylist <- list(v=myvec,m=mymat,nine=9)
 > mylist$v
-[1] 2 4 6 8
+[1]   2 100 101   8
 \end{console}
 
 \noindent or, equivalently:
@@ -326,7 +326,7 @@ Save and run at the command prompt:
 \item Loops. Add the following function to \texttt{myscript.R}:
 
 \begin{script}
-fibonnaci <- function(n=5){ # 5 is the default value
+fibonacci <- function(n=5){ # 5 is the default value
     if (n < 3) { stop('n must be at least 3') }
     # seed the output vector with 0 and 1:
     s <- c(0,1)
@@ -339,13 +339,13 @@ fibonnaci <- function(n=5){ # 5 is the default value
 \end{script}
 
 Save and run at the command prompt to calculate the first \texttt{n}
-numbers in the Fibonnaci series:
+numbers in the Fibonacci series:
 
 \begin{console}
 > source('myscript.R')
-> fibonnaci()
+> fibonacci()
  [1] 0 1 1 2 3
-> fibonnaci(10)
+> fibonacci(10)
  [1]  0  1  1  2  3  5  8 13 21 34
 \end{console}
 
@@ -772,14 +772,14 @@ distribution (Equation~\ref{eq:CDF}) with $n=10$ and $p=0.5$:
 
 \begin{script}
 cdf <- pbinom(q=0:10,size=10,prob=0.5)
-plot(cdf,type='s')
+plot(x=0:10,y=cdf,type='s')
 \end{script}
 
 \item\label{it:1sidedbinomR} Calculate the quantiles of the binomial
   distribution. For example, assume that there is a $p=2/3$ chance of
   finding gold in claim, and suppose that there are $n=15$
   claims. Then there is a 95\% chance that the number of successful
-  claims is less than
+  claims is less than or equal to
 
 \begin{console}
 > qbinom(p=0.95,size=15,prob=2/3)
@@ -807,7 +807,7 @@ equal to
 \end{console}
 
 Thus the rejection region for the one-sided null hypothesis $H_0:
-p=2/3$ vs. the alternative hypothesis $H_{\!A}: p>2/3$ is $R =
+p=2/3$ vs. the alternative hypothesis $H_{\!A}: p<2/3$ is $R =
 \{0,\ldots,6\}$ (Equation~\ref{eq:1sidedbinomtest15}).
 
 \item\label{it:2sidedbinomR} The boundaries of the rejection region
@@ -836,7 +836,7 @@ Hence $R = \{0,\ldots,5,14,15\}$
 
 data:  6 and 15
 number of successes = 6, number of trials = 15, p-value = 0.03083
-alternative hypothesis: true probability of success is less than 0.666667
+alternative hypothesis: true probability of success is less than 0.6666667
 95 percent confidence interval:
  0.0000000 0.6404348
 sample estimates:
@@ -852,7 +852,7 @@ value of $p=2/3$.
 \item Based on the 2-sided rejection region calculated under
   point~\ref{it:2sidedbinomR}, a success rate of 6 gold discoveries
   out of 15 claims is compatible with the null hypothesis $H_0:
-  p=2/3$ vs.  the one-sided alternative hypothesis $H_{\!A}:
+  p=2/3$ vs.  the two-sided alternative hypothesis $H_{\!A}:
   p\neq{2/3}$. This is because $6 \notin
   R=\{0,\ldots,5,14,15\}$. Hence we cannot reject $H_0$ in this
   case.  Here is another way to obtain the same result:
@@ -915,7 +915,7 @@ Plot the CDF of the Poisson distribution with $\lambda=3.5$:
 
 \begin{script}
 cdf <- ppois(q=k,lambda=3.5)
-plot(cdf,type='s')
+plot(x=k,y=cdf,type='s')
 \end{script}
 
 \item\label{it:1sidedpoisR} The rejection region ($\alpha=0.05$) for a
@@ -943,7 +943,7 @@ Hence $R=\{9,\ldots,\infty\}$.
   point~\ref{it:1sidedpoisR}, a success rate of 9 zircons per grid is
   incompatible with the null hypothesis $H_0: \lambda=3.5$ vs.
   the one-sided alternative hypothesis $H_{\!A}: \lambda>3.5$. This is
-  because $9 \in R=\{9,\ldots,\infty\}$.  Here is another way to
+  because $9 \in R=\{8,\ldots,\infty\}$.  Here is another way to
   obtain the same result:
 
 \begin{console}
@@ -964,8 +964,8 @@ $(\lambda = 3.5) \notin[4.695228, \infty)$. Hence, $H_0$ is
   rejected.
 
 \item Based on the 2-sided rejection region calculated under
-  point~\ref{it:2sidedbinomR}, a success rate of 9 is incompatible
-  with the null hypothesis $H_0: \lambda=3.5$ vs.  the one-sided
+  point~\ref{it:2sidedpoisR}, a success rate of 9 is incompatible
+  with the null hypothesis $H_0: \lambda=3.5$ vs.  the two-sided
   alternative hypothesis $H_{\!A}: \lambda\neq{3.5}$. This is because $9
   \in R=\{9,\ldots,\infty\}$. This again leads to rejection of
   $H_0$ in favour of $H_{\!A}$. We can obtain the same result with
@@ -1005,7 +1005,7 @@ hist(d)
   $1\leq{i}\leq{200}$) from a bivariate normal distribution with mean
   $\{\mu_x=10,\mu_y=20\}$ and covariance matrix
   \[
-  \sigma_{x,y} = \left[
+  \Sigma = \left[
     \begin{array}{cc}
       \sigma_x^2 = 2 & \sigma_{x,y} = -3 \\
       \sigma_{x,y} = -3 & \sigma_y^2 = 6
@@ -1047,21 +1047,21 @@ require \texttt{R}. However, \texttt{R} does fulfil a useful purpose
 for the Fisher Information approach of
 Section~\ref{sec:FisherInformation}. In
 Section~\ref{sec:FisherInformation}, we manually showed that
-$s[\hat{\lambda}] = \hat{\lambda}$. This Section will show how
+$s[\hat{\lambda}]^2 = \hat{\lambda}$. This Section will show how
 \texttt{R} can do the same thing numerically.
 
 \begin{enumerate}
 \item Recall the log-likelihood function for the Poisson distribution
   (Equation~\ref{eq:poisLL}):
 \[
-  \mathcal{LL}(\lambda|k) = k \ln[\lambda] - \lambda - \sum\limits_{i=1}^{k}i
+  \mathcal{LL}(\lambda|k) = k \ln[\lambda] - \lambda - \sum\limits_{i=1}^{k}\ln[i]
 \]
 
 Implementing this in \texttt{R}:
 
 \begin{script}
 LL <- function(lambda,k){
-  k * log(lambda) - lambda - sum(1:k)
+  k * log(lambda) - lambda - sum(log(1:k))
 }
 \end{script}
 
@@ -1365,9 +1365,9 @@ slope and intercept:
 \end{console}
 
 The best fit line is given by
-[\textsuperscript{87}Sr/\textsuperscript{86}Sr] = 0.696 + 0.014
-[\textsuperscript{87}Rb/\textsuperscript{86}Sr] (rounded to two
-significant digits).
+[\textsuperscript{87}Sr/\textsuperscript{86}Sr] = 0.697 + 0.014
+[\textsuperscript{87}Rb/\textsuperscript{86}Sr] (rounded to three
+decimal places).
 
 \item Predict the \textsuperscript{87}Sr/\textsuperscript{86}Sr-value
   for \textsuperscript{87}Rb/\textsuperscript{86}Sr = 10, say:
@@ -1487,8 +1487,9 @@ Compute the fractal dimension of the curve:
 fit <- fractaldim(k)
 \end{script}
 
-\noindent which yield a slope of -1.2 and, hence, a fractal dimension
-of 1.2.
+\noindent which yields a slope of -1.21 and, hence, a fractal dimension
+of 1.21. This is a numerical approximation of the theoretical fractal
+dimension of the Koch curve, which is $\ln[4]/\ln[3] = 1.26$.
 
 \end{enumerate}
 
@@ -1523,7 +1524,7 @@ This script produces the same output as the first panel of
   same output but use different algebraic
   algorithms\footnote{\texttt{prcomp} uses singular value
   decomposition, whereas \texttt{princomp} uses an eigen
-  decomposition.}. Applying \texttt{princomp} to the US arrests data
+  decomposition.}. Applying \texttt{prcomp} to the US arrests data
   to produce the biplot shown in Figure~\ref{fig:USArrests}:
 
 \begin{script}
@@ -1579,7 +1580,7 @@ plot(measurements,pch=as.numeric(species))
 \end{script}
 
 \noindent where \texttt{as.numeric} converts the species to numbers,
-which are subsequently used as colours. Classify the data into three
+which are subsequently used as plotting symbols. Classify the data into three
 groups using the k-means algorithm:
 
 \begin{script}[firstnumber=4]
@@ -1595,6 +1596,11 @@ Compare the classes to the known species of the flowers:
   2      0         48        14
   3     50          0         0
 \end{console}
+
+\noindent Note that the k-means algorithm is initialised with randomly
+selected cluster centres. Therefore the numbering of the clusters
+(and, occasionally, the classification itself) may differ between
+runs.
 
 \item Hierarchical clustering of the iris data:
 
@@ -1699,7 +1705,7 @@ step~\ref{it:LDA}, the class probabilities are:
 \noindent which leads to the following classification:
 
 \begin{console}
-> predict(object=tree,newdata=newflower)
+> predict(object=tree,newdata=newflower,type='class')
          1 
 versicolor 
 \end{console}
@@ -1817,7 +1823,7 @@ circle.plot(striations,degrees=TRUE)
 \noindent where the \texttt{degrees} option accounts for the fact that
 the \texttt{striations} data are expressed in degrees.  Change to
 \texttt{degrees=FALSE} for radians. Add the arithmetic mean and vector
-mean to the plot as a white and black square, respectively:
+mean to the plot as a white square and a black circle, respectively:
 
 \begin{script}[firstnumber=2]
 circle.points(mean(striations),pch=22,bg='white',degrees=TRUE)
@@ -1942,7 +1948,7 @@ Query the fit parameters:
 \begin{console}
 > svm$snr
         sill       nugget        range 
-  0.63756843   0.03512741 892.01855323 
+  0.63940460   0.09841755 954.26117509 
 \end{console}
 
 To fit an exponential semivariogram model:
@@ -1958,14 +1964,14 @@ The third option for the \texttt{model} argument is \verb|'gaussian'|.
 
 \begin{console}
 > kriging(x=X,y=Y,z=Z,svm=svm,xi=179850,yi=331650)
-[1] 5.011715
+[1] 5.152613
 \end{console}
 
 \noindent and its variance:
 
 \begin{console}
 > kriging(x=X,y=Y,z=Z,svm=svm,xi=179850,yi=331650,err=TRUE)
-[1] 0.2215261
+[1] 0.2716658
 \end{console}
 
 \item\label{it:R-meuse-contour} Evaluate the ln[Zn]-values for a grid

@@ -53,7 +53,7 @@ chapters will introduce a few more.
   frequently occurring value. For continuous datasets, it can be
   roughly identified as the steepest region on the ECDF, or as the
   highest point on a histogram or KDE. Note that the outcome of the
-  latter procedure may depend on the histogram bandwidth or KDE
+  latter procedure may depend on the histogram bin width or KDE
   bandwidth.
 \end{enumerate}
 
@@ -61,8 +61,8 @@ Applying these three concepts to the pH data, the mean is given by:
 \begin{equation*}
   \bar{x} = \frac{
     \begin{array}{c}
-      6.2+4.4+5.6+5.2+4.5+5.4+4.8+5.9+3.9+4.0+ \\
-      5.1+4.1+5.1+5.5+5.2+4.6+5.7+4.6+4.6+5.6
+      6.2+4.4+5.6+5.2+4.5+5.4+4.8+5.9+3.8+4.0+ \\
+      5.0+4.1+5.2+5.5+5.3+4.6+5.7+4.6+4.6+5.6
     \end{array}
   }{20} = 5.00
 \end{equation*}
@@ -99,7 +99,9 @@ Calculating the same three summary statistics for the Ca/Mg data:
 \end{minipage}
 \begin{minipage}[t][][t]{.5\textwidth}
   \captionof{figure}{KDE and ECDF of the Ca/Mg data (mean = 3.2, median
-    = 2.1, mode = 0.45). The mean is strongly affected by the long
+    = 2.1, mode = 0.45). As in Figure~\ref{fig:logKDE}, the KDE
+    and its mode were estimated from the log-transformed data. 
+    The mean is strongly affected by the long
     `tail' of large outliers. It is 7 times greater than the
     mode. Only 6 out of 20 catchments (30\%) are larger than the mean
     of the distribution and only 1 (5\%) is smaller than the mode.}
@@ -111,7 +113,9 @@ vegetation and geyser eruption data:
 \noindent\includegraphics[width=.5\textwidth]{../figures/vegetationlocation.pdf}
 \includegraphics[width=.5\textwidth]{../figures/eruptionslocation.pdf}
 \begingroup \captionof{figure}{KDE and ECDF of a) the vegetation data
-  (mean = 0.51, median = 0.55, mode = 0.97); and b) the geyser
+  (mean = 51\%, median = 55\%, mode = 97\%, where the KDE and its mode
+  were estimated from the logit-transformed data, as in
+  Figure~\ref{fig:logitKDE}); and b) the geyser
   eruption data (mean = 3.5, median = 4.0, mode = 4.4). Both of
   these distributions are `bimodal', meaning that they have two
   `peaks' in the KDE, corresponding to two steep segments in the
@@ -167,11 +171,12 @@ of which are:
 \item{\bf Interquartile range (IQR).} The ECDF can be used to define
   the \textbf{quantiles} of a sample distribution. For example, the
   0.1 quantile (or 10\textsuperscript{th} \textbf{percentile}) of the
-  pH data is 3.9, because 10\% of the pH values are $\leq$3.9. Thus,
+  pH data is 4.05, because 10\% of the pH values (3.8 and 4.0) are
+  $\leq$4.05. Thus,
   the median is equivalent to the ``0.5 quantile'' or the ``50
   percentile''. The 25, 50 and 75 percentiles are also known as the
   \textbf{quartiles}. The IQR marks the difference between the third
-  and the first quantile (i.e., the 25 and 75 percentile).
+  and the first quartile (i.e., the 25 and 75 percentile).
   
 \end{enumerate}
 
@@ -262,15 +267,15 @@ The \textbf{skewness} of a distribution is defined as:
 \end{equation}
 
 To assess the meaning of this new summary statistic, let us plot the
-pH and Ca/Mg datasets alongside the distribution of Covid-19 death
-rates (in deaths per 100,000 people) in the UK:\medskip
+pH and Ca/Mg datasets alongside the age distribution of Covid-19
+death rates (in deaths per 100,000 people) in the UK:\medskip
 
 \noindent\includegraphics[width=\textwidth]{../figures/skewness.pdf}
 \begingroup \captionof{figure}{a) the frequency distributions of the
   pH data is symmetric and is characterised by a near zero (but ever
   so slightly negative) skewness; b) the Ca/Mg measurements are
   positively skewed, i.e. they heavily lean towards small values with
-  a heavy `tail' of higher values; c) finally, the distribution of
+  a heavy `tail' of higher values; c) finally, the age distribution of
   Covid-19 death rates in the UK for the year 2020 is negatively
   skewed: old people are much more likely to die of covid than young
   people.\medskip} \endgroup
@@ -278,7 +283,7 @@ rates (in deaths per 100,000 people) in the UK:\medskip
 \section{Box-and-whisker plots}
 \label{sec:boxplots}
 
-A box-and-wisker plot is a compact way to jointly visualise the most
+A box-and-whisker plot is a compact way to jointly visualise the most
 important summary statistics in a dataset:
 
 \begin{enumerate}
@@ -297,9 +302,9 @@ important summary statistics in a dataset:
 \end{minipage}
 \begin{minipage}[t][][t]{.55\textwidth}
   \captionof{figure}{KDE (top) and box-and-whisker plot (bottom) of
-    the clast size data. The width of the box marks the IQR.  The
+    the Ca/Mg data. The width of the box marks the IQR.  The
     whiskers extend to the minimum and maximum value, excluding a
-    single outlier which, at $\sim$11cm, is more than 1.5 IQR larger
+    single outlier which, at Ca/Mg = 11, is more than 1.5 IQR larger
     than the third quartile (75 percentile). The median is offset
     towards the left hand side of the box, indicating the positive
     skewness of the dataset.}

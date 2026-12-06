@@ -35,7 +35,8 @@ output}
 range.}
 
 \item{model}{the parametric model to fit to the empirical
-semivariogram (only used if \code{fit=TRUE}).}
+semivariogram (only used if \code{fit=TRUE}). One of
+\code{'spherical'}, \code{'exponential'} or \code{'gaussian'}.}
 
 \item{...}{optional arguments to be passed on to the generic
 \code{plot} function}

@@ -20,7 +20,7 @@ glacial striations from Madagascar:
 \end{tabular}
 \end{center}
 
-These values span a range from 0$^{\circ}$ and 360$^{\circ}$, where
+These values span a range from 0$^{\circ}$ to 360$^{\circ}$, where
 $0^{\circ}=360^{\circ}$. Plotting the data on a circle:
 
 \noindent\begin{minipage}[t][][b]{.25\textwidth}
@@ -62,9 +62,10 @@ following trigonometric relationship:
   \label{eq:anglediff}
 \end{equation}
 
-Similarly, the mean of 1$^\circ$ and 359$^\circ$ should not be
-180$^\circ$ but 0$^\circ$. A more sensible definition of the `mean
-direction' is again obtained using trigonometry, by taking the
+\noindent which is valid for angular differences of up to
+90$^{\circ}$. Similarly, the mean of 1$^\circ$ and 359$^\circ$ should
+not be 180$^\circ$ but 0$^\circ$. A more sensible definition of the
+`mean direction' is again obtained using trigonometry, by taking the
 \textbf{vector sum} of all the component directions. For example, if
 $\theta = \{\theta_1, \ldots, \theta_i, \ldots \theta_n \}$ are $n$
 angles, then the resultant direction is obtained by summing the
@@ -77,15 +78,16 @@ directions:
   \label{eq:averagedirection}
 \end{equation}
 
-\noindent where
+\noindent where 
 \begin{equation}
   \mbox{arctan2}(y,x) = 
   \begin{cases}
-    \arctan(y/x) & \mbox{~if~} x>0 \mbox{~and} \\
-    \arctan(y/x) \pm \pi & \mbox{~if~} x<0
+    \arctan(y/x) & \mbox{~if~} x>0 \\
+    \arctan(y/x) + \pi & \mbox{~if~} x<0 \mbox{~and~} y>0 \\
+    \arctan(y/x) - \pi & \mbox{~if~} x<0 \mbox{~and~} y<0
   \end{cases}
+  \label{eq:arctan2}
 \end{equation}
-
 Applying this formula to the glacial striation data:
 
 \noindent\begin{minipage}[t][][b]{.25\textwidth}
@@ -142,7 +144,7 @@ distributed around the circle, then $\bar{R} = 0$ and $s_c = \infty$.
   \captionof{figure}{When the directional measurements are greatly
     dispersed, the normalised vector sum $\bar{R}$ is short
     ($\bar{R}=0.125$ in this example), and the circular standard
-    deviation is large ($s_c=4.16$).\medskip}
+    deviation is large ($s_c=2.04$).\medskip}
   \label{fig:lowconcentration}
 \end{minipage}
 
@@ -275,7 +277,7 @@ projection, using either a Wulff equal angle or a Schmidt equal area
   \label{fig:wulffschmidt}
 \end{minipage}
 
-The Wulff net is used in structural geology and the Schmidt net in
+The Schmidt net is used in structural geology and the Wulff net in
 crystallography. Given the Cartesian coordinates $\{x,y,z\}$, the
 stereographic projection proceeds as follows:
 \begin{equation}
@@ -301,8 +303,8 @@ stereographic projection proceeds as follows:
 \begin{equation}
   \left\{
   \begin{split}
-    \phi & = \arccos\left(\sqrt{{x^2+y^2+(z-1)^2}}/{2}\right) \\
-    \theta & = \mbox{arctan2}\left({x},{y}\right)
+    \phi & = \arccos\left(\sqrt{{x^2+y^2+(z+1)^2}}/{2}\right) \\
+    \theta & = \mbox{arctan2}\left({y},{x}\right)
   \end{split}
   \right.
 \end{equation}
@@ -374,7 +376,7 @@ distribution generalises the von-Mises distribution of
 Equation~\ref{eq:vonMises}.  In three dimensions, the density function
 for the vMF distribution is given by:
 \begin{equation}
-  f(\{x,y,z\}|\{\mu_x,\mu_y,\mu_y\},\kappa) = \frac{\kappa\exp[\kappa
+  f(\{x,y,z\}|\{\mu_x,\mu_y,\mu_z\},\kappa) = \frac{\kappa\exp[\kappa
       (x\mu_x+y\mu_y+z\mu_z)]}{2\pi(\exp[\kappa]-\exp[-\kappa])}
   \label{eq:vonMisesFisher}
 \end{equation}
@@ -411,7 +413,7 @@ Then the average latitude and longitude are given by:
 \begin{equation}
   \left\{
   \begin{split}
-  \bar{L} & = \mbox{arctan2}\left(-\bar{x},\bar{z}\right)\\
+  \bar{L} & = \mbox{arctan2}\left(\bar{x},-\bar{z}\right)\\
   \bar{l} & = \arcsin\left(\bar{y}\right)
   \end{split}
   \right.
@@ -480,7 +482,7 @@ angles. This can produce nonsensical results:
 \begin{minipage}[t][][t]{.75\textwidth}
   \captionof{figure}{20 pebbles in a sedimentary bed are aligned in a
     NE--SW direction. Half of the measurements were recorded as
-    northeasterly and the other half as southwesterly. Both of angles
+    northeasterly and the other half as southwesterly. Both angles
     are equivalent. The white circle marks the vector mean, which
     points in a southeasterly direction.\medskip}
   \label{fig:pebbles}
@@ -490,7 +492,7 @@ A better way to average orientational data is to minimise the
 \textbf{moment of inertia}. Suppose that the circle of
 Figure~\ref{fig:pebbles} is a ring, and that the tick marks have a
 physical weight attached to them. If we were to spin this ring around
-the y-axis, the it would wobble significantly. The wobble can be
+the y-axis, it would wobble significantly. The wobble can be
 eliminated by changing the spin axis to the direction that minimises
 the moment of inertia of the spinning ring.
 
@@ -539,6 +541,7 @@ matrix:
       \sum\limits_{i=1}^{n} y_i^2
     \end{array}
     \right] =
+  \frac{1}{n}
   \sum\limits_{i=1}^{n}
   \left[
     \begin{array}{@{}c@{}}
@@ -559,8 +562,8 @@ For the pebble data:
 \Sigma =
 \left[
   \begin{array}{@{}cc@{}}
-    0.62 & 0.51 \\
-    0.51 & 0.44
+    0.59 & 0.48 \\
+    0.48 & 0.41
   \end{array}
   \right]
 \]
@@ -614,7 +617,7 @@ a nonsensical (subvertical!) result:\medskip
 \includegraphics[width=\textwidth]{../figures/subhorizontal.pdf}
 \end{minipage}
 \begin{minipage}[t][][t]{.65\textwidth}
-  \captionof{figure}{Open circles and grey lines shows 20 strike and
+  \captionof{figure}{Open circles and grey lines shows 10 strike and
     dip measurements of a subhorizontal bed. The vector mean of these
     measurements is shown as a filled square and black line. It is
     perpendicular to the bed, which is clearly wrong. The large open

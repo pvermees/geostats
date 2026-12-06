@@ -16,7 +16,7 @@ vonMises(a, mu = 0, kappa = 1, degrees = FALSE)
 \item{degrees}{\code{TRUE} for degrees, \code{FALSE} for radians}
 }
 \value{
-a scalar or vector of the same length as \code{angles}
+a scalar or vector of the same length as \code{a}
 }
 \description{
 Returns the probability density of a von Mises

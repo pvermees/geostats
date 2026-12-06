@@ -7,7 +7,8 @@
 clr(dat, inverse = FALSE)
 }
 \arguments{
-\item{dat}{an \code{n x m} matrix}
+\item{dat}{an \code{n x m} matrix or data frame (or an
+\code{m}-element vector), in which each row is a composition}
 
 \item{inverse}{logical. If \code{TRUE}, applies the inverse clr
 tranformation}

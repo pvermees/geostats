@@ -125,7 +125,7 @@ dev.off()
 cairo(file='../../figures/gaussKDE.pdf',width=3,height=3)
 pars()
 bw <- 1
-dens <- density(dat,n=2^13,bw=bw/sqrt(3))
+dens <- density(dat,n=2^13,bw=bw)
 plot(dens,main='',xlab='X',zero.line=FALSE)
 x <- dens$x
 for (i in 1:length(dat)){
@@ -1763,7 +1763,7 @@ set.seed(1)
 df <- 7
 gold1 <- signif(sort(rnorm(n,19.15,0.1)),df)
 #signif(qt(qtiles,df=df),2)
-tt <- t.test(gold1,gold2)
+tt <- t.test(gold1,gold2,var.equal=TRUE)
 pars(mfrow=c(1,2))
 x <- seq(from=qt(0.001,df=tt$parameter),
          to=qt(0.999,df=tt$parameter),length.out=100)
@@ -1897,7 +1897,7 @@ m <- rbind(c(0.04,0.23,0.60,0.95),
            c(0.00,1.00,0.00,1.00))
 split.screen(m)
 screen(1); par(mar=rep(0,4))
-d1 <- dpois(1:6,lambda=mean(nzirc))
+d1 <- pred/sum(pred) # pooled predicted probabilities used by the test
 b <- barplot(48*d1,xlab='n',ylab='n',xaxt='n',yaxt='n',main='',col='grey90')
 legend('topleft',legend='a)',bty='n',cex=1.2,adj=c(2,0))
 axis(side=1,at=b,labels=c('<2',2,3,4,5,'>5'))
@@ -1915,7 +1915,7 @@ legend('topleft',legend='c)',bty='n',cex=1.2,adj=c(2,0))
 axis(side=1,at=b,labels=c('<2',2,3,4,5,'>5'))
 axis(side=2)
 X1 <- chisq.test(obs,p=p)$statistic
-mtext(bquote(chi^2*'='*.(signif(X1,2))*', p='*.(signif(1-pchisq(X1,df),2))),
+mtext(bquote(chi^2*'='*.(signif(X1,2))*', p='*.(signif(1-pchisq(X1,X$parameter),2))),
       side=3,line=-0.1)
 screen(4,new=FALSE); par(mar=rep(0,4))
 barplot(c(3,2,3,12,20,8),xlab='n',ylab='n',xaxt='n',yaxt='n',main='',col='white')
@@ -1923,7 +1923,7 @@ legend('topleft',legend='d)',bty='n',cex=1.2,adj=c(2,0))
 axis(side=2)
 axis(side=1,at=b,labels=c('<2',2,3,4,5,'>5'))
 X2 <- chisq.test(c(3,2,3,12,20,8),p=p)$statistic
-mtext(bquote(chi^2*'='*.(signif(X2,2))*', p='*.(signif(1-pchisq(X2,df),2))),
+mtext(bquote(chi^2*'='*.(signif(X2,2))*', p='*.(signif(1-pchisq(X2,X$parameter),2))),
       side=3,line=-0.1)
 screen(5,new=FALSE); par(mar=rep(0,4))
 x <- seq(from=0,to=50,length.out=100)
@@ -2424,31 +2424,31 @@ x <- 100+rnorm(n)
 y <- 100+rnorm(n)
 z <- 100+rnorm(n)*10
 plot(x,y,pch=21,bg='white',axes=FALSE,xlab='',ylab='')
-mtext(bquote('a) r'^2*'='*.(signif(cor(x,y),2))),line=0,adj=0,cex=0.9)
+mtext(bquote('a) r='*.(signif(cor(x,y),2))),line=0,adj=0,cex=0.9)
 axis(1)
 axis(2)
 mtext('x',side=1,line=1.3,cex=1.0)
 mtext('y',side=2,line=1.5,cex=1.0)
 plot(x,z,pch=21,bg='white',axes=FALSE,xlab='',ylab='')
-mtext(bquote('b) r'^2*'='*.(signif(cor(x,z),2))),line=0,adj=0,cex=0.9)
+mtext(bquote('b) r='*.(signif(cor(x,z),2))),line=0,adj=0,cex=0.9)
 axis(1)
 axis(2)
 mtext('x',side=1,line=1.3,cex=1.0)
 mtext('z',side=2,line=1.4,cex=1.0)
 plot(y,z,pch=21,bg='white',axes=FALSE,xlab='',ylab='')
-mtext(bquote('c) r'^2*'='*.(signif(cor(y,z),2))),line=0,adj=0,cex=0.9)
+mtext(bquote('c) r='*.(signif(cor(y,z),2))),line=0,adj=0,cex=0.9)
 axis(1)
 axis(2)
 mtext('y',side=1,line=1.3,cex=1.0)
 mtext('z',side=2,line=1.4,cex=1.0)
 plot(x/z,y/z,pch=21,bg='white',axes=FALSE,xlab='',ylab='')
-mtext(bquote('d) r'^2*'='*.(signif(cor(x/z,y/z),2))),line=0,adj=0,cex=0.9)
+mtext(bquote('d) r='*.(signif(cor(x/z,y/z),2))),line=0,adj=0,cex=0.9)
 axis(1)
 axis(2)
 mtext('x/z',side=1,line=1.3,cex=1.0)
 mtext('y/z',side=2,line=1.4,cex=1.0)
 plot(x/z,z,pch=21,bg='white',axes=FALSE,xlab='',ylab='')
-mtext(bquote('e) r'^2*'='*.(signif(cor(x/z,z),2))),line=0,adj=0,cex=0.9)
+mtext(bquote('e) r='*.(signif(cor(x/z,z),2))),line=0,adj=0,cex=0.9)
 axis(1)
 axis(2)
 mtext('x/z',side=1,line=1.3,cex=1.0)
@@ -3073,7 +3073,7 @@ dev.off()
 cairo(file='../../figures/LLpois.pdf',width=3,height=3)
 pars()
 LL <- function(lambda,k){
-  k * log(lambda) - lambda - sum(1:k)
+  k * log(lambda) - lambda - sum(log(1:k))
 }
 nl <- 100
 l <- seq(from=0,to=20,length.out=nl)
@@ -3681,6 +3681,18 @@ plotframe <- function(x,y){
     lines(x=rep(Mx,2),y=range(y))
 }
 
+# size-weighted Gini impurity of a binary split of v at s
+giniQ <- function(v,s){
+    gQ <- function(i){ # Gini impurity of one half
+        if (sum(i)==0) return(0)
+        p1 <- mean(groups[i]==1)
+        p2 <- mean(groups[i]==2)
+        p1*(1-p1) + p2*(1-p2)
+    }
+    left <- (v < s)
+    (sum(left)*gQ(left) + sum(!left)*gQ(!left))/length(v)
+}
+
 cairo(file='../../figures/Qtries.pdf',width=10.5,height=3.5)
 pars(mfrow=c(1,3),mar=c(2.5,2.3,1.0,0))
 col <- c(rep('white',n),rep('gray50',n))
@@ -3691,9 +3703,7 @@ plot(x,y,pch=21,axes=TRUE,ann=TRUE,col='gray50',
 plotframe(x,y)
 s <- 1
 lines(x=rep(s,2),y=range(y))
-p1 <- sum(x[1:n] < s)/n
-p2 <- sum(x[(n+1):(2*n)] < s)/n
-Q <- signif(p1*(1-p1) + p2*(1-p2),2)
+Q <- sprintf("%.2f",giniQ(x,s))
 mtext(text=paste0('Q=',Q),side=3,cex=0.8)
 col <- c(rep('white',n),rep('gray50',n))
 legend('topleft','a)',bty='n',adj=c(1.5,0),cex=1.5)
@@ -3704,9 +3714,7 @@ plot(x,y,pch=21,axes=TRUE,ann=TRUE,col='gray50',
 plotframe(x,y)
 s <- 0
 lines(x=range(x),y=rep(s,2))
-p1 <- sum(y[1:n] < s)/n
-p2 <- sum(y[(n+1):(2*n)] < s)/n
-Q <- signif(p1*(1-p1) + p2*(1-p2),2)
+Q <- sprintf("%.2f",giniQ(y,s))
 mtext(text=paste0('Q=',Q),side=3,cex=0.8)
 col <- c(rep('white',n),rep('gray50',n))
 legend('topleft','b)',bty='n',adj=c(1.5,0),cex=1.5)
@@ -3717,9 +3725,7 @@ plot(x,y,pch=21,axes=TRUE,ann=TRUE,col='gray50',
 plotframe(x,y)
 s <- -4.902
 lines(x=rep(s,2),y=range(y))
-p1 <- sum(x[1:n] < s)/n
-p2 <- sum(x[(n+1):(2*n)] < s)/n
-Q <- signif(p1*(1-p1) + p2*(1-p2),2)
+Q <- sprintf("%.2f",giniQ(x,s))
 mtext(text=paste0('Q=',Q),side=3,cex=0.8)
 legend('topleft','c)',bty='n',adj=c(1.5,0),cex=1.5)
 dev.off()
@@ -4089,7 +4095,7 @@ plot(x=c(min(x)-dx/20,max(x)+dx/20),
      ylab=expression('ln[MnO/MgO]'))
 legend('topleft',legend='b)',bty='n',cex=1.2,adj=c(2,0))
 text(x=x,y=y,labels=rownames(Major))
-x <- log(Major$K2O/Major$MgO)
+x <- log(Major$K2O/Major$CaO)
 y <- log(Major$P2O5/Major$TiO2)
 dx <- diff(range(x))
 dy <- diff(range(y))
@@ -4122,7 +4128,7 @@ cairo(file='../../figures/LDAAFM.pdf',width=6,height=3)
 pars(mfrow=c(1,2))
 col <- rep('gray50',length(AFFINITY))
 col[th] <- 'white'
-plot(lr,pch=21,lwd=0.8,cex=0.6,bg=col,col='gray50',xlab='ln(A/F)',ylab='ln(A/F)')
+plot(lr,pch=21,lwd=0.8,cex=0.6,bg=col,col='gray50',xlab='ln(A/F)',ylab='ln(M/F)')
 ldafm <- construct_DA(lr,AFFINITY=afm[,'affinity'],padding=2,
                       quadratic=FALSE,plot=FALSE)
 lines(ldafm$contours[[1]])
@@ -4138,11 +4144,11 @@ dev.off()
 cairo(file='../../figures/cath.pdf',width=6,height=3)
 pars(mfrow=c(1,2))
 p <- list()
-p[[1]] <- list(uv0=c(-2,1),lA=1,lF=2,lM=3,lab='i',lty=1,srt=-36.5,pos=3,o=0.1)
-p[[2]] <- list(uv0=c(-2,1),lA=1,lF=2,lM=5,lab='i',lty=2,srt=-36.5,pos=1,o=0.3)
-p[[3]] <- list(uv0=c(1,2),lA=1,lF=2,lM=2,lab='ii',lty=3,srt=0,pos=3,o=0)
-tt <- seq(from=0,to=5,length.out=100)
-plot(c(-3,7),c(-15,5),type='n',xlab='ln(A/F)',ylab='ln(M/F)')
+p[[1]] <- list(uv0=c(-2,0),lA=1,lF=4,lM=8,lab='i',lty=1,pos=3,o=0.1)
+p[[2]] <- list(uv0=c(-2,0),lA=1,lF=6,lM=8,lab='i',lty=2,pos=1,o=0.3)
+p[[3]] <- list(uv0=c(1,2),lA=1,lF=8,lM=8,lab='ii',lty=3,pos=3,o=0)
+tt <- seq(from=0,to=2,length.out=100)
+plot(c(-3,20),c(-10,5),type='n',xlab='ln(A/F)',ylab='ln(M/F)')
 for (i in 1:length(p)){
     uv0 <- p[[i]]$uv0
     lF <- p[[i]]$lF
@@ -4153,11 +4159,6 @@ for (i in 1:length(p)){
     lines(u,v,lty=p[[i]]$lty)
     points(uv0[1],uv0[2],pch=21,bg='white',cex=2)
     text(uv0[1],uv0[2],labels=p[[i]]$lab)
-#    text(u[60],v[60],
-#         labels=bquote(lambda[A]*'='*.(lA)*', '*
-#                       lambda[F]*'='*.(lF)*', '*
-#                       lambda[M]*'='*.(lM)),
-#         pos=p[[i]]$pos,offset=p[[i]]$o,srt=p[[i]]$srt,col='gray50')
 }
 P <- par(mar=c(0.5,0,0.5,0))
 ternary(alr(lr,inverse=TRUE),type='n',labels=c('F','A','M'))

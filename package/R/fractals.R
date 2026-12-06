@@ -28,8 +28,9 @@ sierpinski <- function(n=5){
 #'     recursion replaces each black line by the same pattern.
 #' @param n an integer value controling the number of recursive
 #'     levels.
-#' @param plot logical.  If \code{TRUE}, the Cantor set is plotted,
-#'     otherwise a list of breaks and counts is returned.
+#' @param plot logical.  If \code{TRUE}, the Cantor set is plotted.
+#'     In either case, the end points of the Cantor line segments are
+#'     returned (invisibly).
 #' @param add logical (only used if \code{plot=TRUE}). If
 #'     \code{add=FALSE}, then a brand new figure is created; otherwise
 #'     the Cantor set is added to an existing plot.
@@ -38,7 +39,9 @@ sierpinski <- function(n=5){
 #' @param col colour of the Cantor lines.
 #' @param ... optional arguments to be passed on to \code{matplot} or
 #'     \code{matlines}.
-#' @return a square matrix with 0s and 1s.
+#' @return a vector of \eqn{2^{n+1}} break points, in which each
+#'     consecutive pair of values (1st and 2nd, 3rd and 4th, etc.)
+#'     marks the beginning and end of a line segment of the Cantor set.
 #' @examples
 #' plot(c(0,1),y=c(0,1),type='n',bty='n',ann=FALSE,xaxt='n',yaxt='n',xpd=NA)
 #' cantor(n=0,Y=1.00,plot=TRUE,add=TRUE)
@@ -121,8 +124,10 @@ koch <- function(n=4,plot=TRUE,res=512){
 #' @title box counting
 #' @description Count the number of boxes needed to cover all the 1s
 #'     in a matrix of 0s and 1s.
-#' @param mat a square square matrix of 0s and 1s, whose size should
-#'     be a power of 2.
+#' @param mat a square matrix of 0s and 1s, whose size should be a
+#'     power of 2. If this is not the case, then only the largest
+#'     square sub-matrix of \eqn{2^k \times 2^k} pixels in the top left
+#'     corner of \code{mat} is used.
 #' @param size the size (pixels per side) of the boxes, whose size
 #'     should be a power of 2.
 #' @return an integer
@@ -132,35 +137,7 @@ koch <- function(n=4,plot=TRUE,res=512){
 #' @export
 boxcount <- function(mat,size){
     n2 <- floor(log2(min(dim(mat))))
-    n <- 2^(n2-log2(size)-1)
-    nboxes <- n^2
-    for(j in 1:n){
-        row_id <- ((j-1)*size+1):(j*size)
-        for(k in 1:n){
-            col_id <- ((k-1)*size+1):(k*size)
-            if(sum(mat[row_id,col_id]) == 0){
-                nboxes <- nboxes - 1
-            }
-        }
-    }
-    nboxes
-}
-
-#' @title box counting
-#' @description Count the number of boxes needed to cover all the 1s
-#'     in a matrix of 0s and 1s.
-#' @param mat a square square matrix of 0s and 1s, whose size should
-#'     be a power of 2.
-#' @param size the size (pixels per side) of the boxes, whose size
-#'     should be a power of 2.
-#' @return an integer
-#' @examples
-#' g <- sierpinski(n=5)
-#' boxcount(mat=g,size=16)
-#' @export
-boxcount <- function(mat,size){
-    n2 <- floor(log2(min(dim(mat))))
-    n <- 2^(n2-log2(size)-1)
+    n <- 2^(n2-log2(size))
     nboxes <- n^2
     for(j in 1:n){
         row_id <- ((j-1)*size+1):(j*size)

@@ -29,7 +29,7 @@ stereonet(
 \code{degrees=FALSE}).}
 
 \item{plg}{plunge angle, in degrees, between 0 and 90 (if
-\code{degrees=TRUE}) or between 0 and \eqn{2\pi} (if
+\code{degrees=TRUE}) or between 0 and \eqn{\pi/2} (if
 \code{degrees=FALSE}).}
 
 \item{coneAngle}{if \code{option=4}, controls the radius of a small
@@ -47,7 +47,7 @@ longitude and \code{plg} is the latitude.}
 \item{add}{logical. If \code{TRUE}, adds to an existing stereonet.}
 
 \item{degrees}{logical. If \code{FALSE}, assumes that
-\code{azimuth} and \code{dip} are in radians.}
+\code{trd}, \code{plg} (and \code{coneAngle}) are in radians.}
 
 \item{show.grid}{logical. If \code{TRUE}, decorates the plot with a
 grid of great and small circles.}
@@ -81,11 +81,11 @@ respectively.}
 }
 \description{
 Plots directional data on a Wulff or Schmidt
-    stereonet. The Wulff equal angle polar Lambert projection
-    preserves the shape of objects and is often used to visualise
-    structural data.  The Schmidt equal area polar Lambert
-    projection preserves the size of objects and is more popular in
-    mineralogy.
+    stereonet. The Wulff net is an equal angle (stereographic)
+    projection, which preserves the shape of objects and is often
+    used in crystallography and mineralogy. The Schmidt net is an
+    equal area (Lambert azimuthal) projection, which preserves the
+    size of objects and is more popular in structural geology.
 }
 \examples{
 stereonet(trd=c(120,80),plg=c(10,30),degrees=TRUE,pch=16)

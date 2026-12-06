@@ -86,7 +86,7 @@ respect to the measurements $x$ (evaluated at $\bar{x}$)\footnote{In
   $g_1$) or magnified (for function $g_2$) depending on the slope of
   the functions, resulting in deviations of the dependent variable
   that are smaller $(z_{i1}-\bar{z}_1)$ or greater
-  $(z_{i2}-\bar{z}_i)$ than $(x_i-\bar{x})$.  }
+  $(z_{i2}-\bar{z}_2)$ than $(x_i-\bar{x})$.  }
   \label{fig:errorprop2d}
 \end{minipage}
 
@@ -108,7 +108,7 @@ $s[z]$ is the \textbf{standard error} of $z$, i.e.  the
 
 Equation~\ref{eq:errorprop1d} is the general equation for the
 propagation of uncertainty with one variable.  Next, let us move on to
-multivariate problems. Suppose that the our estimated quantity ($z$)
+multivariate problems. Suppose that our estimated quantity ($z$)
 is calculated as a function ($g$) of two measurements ($x$ and $y$):
 \begin{equation}
 z = g(x,y)
@@ -137,7 +137,7 @@ Plugging Equation~\ref{eq:dg} into Equation~\ref{eq:varz}:
     (y_i-\overline{y}) \frac{\partial z}{\partial y} \right]^2
 \end{equation}
 
-After some rearranging (similar the derivation of
+After some rearranging (similar to the derivation of
 Equation~\ref{eq:errorprop1d}), this leads to:
 \begin{equation}
   s[z]^2 \approx s[x]^2 \left(\frac{\partial z}{\partial x}\right)^2 +
@@ -406,7 +406,7 @@ y^b$, where $a=1/2$ and $b=3$.
   Equations~\ref{eq:addition}--\ref{eq:power} using the \textbf{chain
     rule}. For example, consider the following equation:
   \begin{equation}
-    d = d_0 + v_0 t + g t^2
+    d = d_0 + v_0 t + \frac{1}{2} g t^2
     \label{eq:newtons2nd}
   \end{equation}
 
@@ -423,7 +423,7 @@ y^b$, where $a=1/2$ and $b=3$.
 
   \noindent and
   \begin{equation}
-    y \equiv g t^2
+    y \equiv \frac{1}{2} g t^2
     \label{eq:ygt2}
   \end{equation}
 
@@ -447,12 +447,12 @@ y^b$, where $a=1/2$ and $b=3$.
   z = a x^b
   \]
 
-  \noindent where $a \equiv g$, $b \equiv 2$ and $x \equiv t$. Applying
+  \noindent where $a \equiv g/2$, $b \equiv 2$ and $x \equiv t$. Applying
   Equation~\ref{eq:power} to Equation~\ref{eq:ygt2} yields:
   \begin{equation}
     \left(\frac{s[y]}{y}\right)^2 =  2^2 \left(\frac{s[t]}{t}\right)^2
-    \Rightarrow s[y]^2 = \left(2 g t^2 \frac{s[t]}{t}\right)^2 =
-    \left(2 g t s[t]\right)^2
+    \Rightarrow s[y]^2 = \left(2 \frac{g t^2}{2} \frac{s[t]}{t}\right)^2 =
+    \left(g t s[t]\right)^2
     \label{eq:sy}
   \end{equation}
 
@@ -471,14 +471,14 @@ y^b$, where $a=1/2$ and $b=3$.
   Substituting Equation~\ref{eq:sx} for $s[x]^2$ and
   Equation~\ref{eq:sy} for $s[y]^2$:
   \[
-  s[d]^2 = \left(v_0 s[t]\right)^2 + \left(2 g t s[t]\right)^2
+  s[d]^2 = \left(v_0 s[t]\right)^2 + \left(g t s[t]\right)^2
   \]
 
   \noindent which leads to the following expression for the
   uncertainty of $d$:
   \begin{equation}
-    s[d] = \sqrt{\left(v_0 s[t]\right)^2 + \left(2 g t s[t]\right)^2}
-    = s[t] \sqrt{v_0^2 + \left(2 g t\right)^2}
+    s[d] = \sqrt{\left(v_0 s[t]\right)^2 + \left(g t s[t]\right)^2}
+    = s[t] \sqrt{v_0^2 + \left(g t\right)^2}
     \label{eq:sdnewton}
   \end{equation}
 
@@ -493,7 +493,7 @@ y^b$, where $a=1/2$ and $b=3$.
   \begin{equation}
   d = 0 \mbox{~m} +
   10 \frac{\mbox{m}}{\mbox{s}} \times 5 \mbox{~s} +
-  9.81\frac{\mbox{m}}{\mbox{s}^2} \times (5 \mbox{~s})^2 = 295.25\mbox{~m}
+  \frac{1}{2} \times 9.81\frac{\mbox{m}}{\mbox{s}^2} \times (5 \mbox{~s})^2 = 172.625\mbox{~m}
   \label{eq:snowy}
   \end{equation}
 
@@ -504,15 +504,15 @@ y^b$, where $a=1/2$ and $b=3$.
   \begin{equation}
     s[d] = 0.1\mbox{~s} \times 
     \sqrt{\left(10 \frac{\mbox{m}}{\mbox{s}}\right)^2 + 
-      \left(2 \times 9.81\frac{\mbox{m}}{\mbox{s}^2} \times
-      5\mbox{~s}\right)^2} = 9.861\mbox{~m}
+      \left(9.81\frac{\mbox{m}}{\mbox{s}^2} \times
+      5\mbox{~s}\right)^2} = 5.006\mbox{~m}
   \label{eq:haddock}
   \end{equation}
 
   Thus the predicted displacement after 5~seconds can be reported as
-  $295.250\pm{9.861}$~m, or as $295.2\pm{9.9}$~m if we \textbf{round}
+  $172.625\pm{5.006}$~m, or as $172.6\pm{5.0}$~m if we \textbf{round}
   the estimate to two \textbf{significant digits}. Note how
-  Equations~\ref{eq:snowy} and \ref{eq:haddock} specifies the units of
+  Equations~\ref{eq:snowy} and \ref{eq:haddock} specify the units of
   all the variables. Checking that these units are balanced is good
   practice that avoids arithmetic errors.
   
@@ -560,12 +560,12 @@ the case for the \emph{accuracy} of those data
 (Figure~\ref{fig:darts}). To illustrate the effect of the square root
 rule, consider the statistics of human height as an example.  The
 distribution of the heights of adult people is approximately normal
-with a mean of 165~cm and a standard deviation of 10~cm. There about 5
+with a mean of 165~cm and a standard deviation of 10~cm. There are about 5
 billion adult humans on the planet. Averaging their heights should
 produce a value of 165~cm with a standard error of
 $10/\sqrt{5\times{10}^9} = 1.4\times{10}^{-4}$~cm. So even though
 there is a lot of dispersion among the heights of humans, the standard
-error of the mean is only 1.5 \emph{microns}.
+error of the mean is only 1.4 \emph{microns}.
 
 \section{Fisher Information}
 \label{sec:FisherInformation}
@@ -641,7 +641,7 @@ it to the Poisson distribution.  Recalling the log-likelihood function
 estimate of the parameter by $\hat{\lambda}$:
 \[
 \mathcal{LL}(\hat{\lambda}|k) =
-k \log[\hat{\lambda}] - \hat{\lambda} - \sum\limits_{i=1}^{k}i
+k \ln[\hat{\lambda}] - \hat{\lambda} - \sum\limits_{i=1}^{k}\ln[i]
 \]
 
 Taking the second derivative of $\mathcal{LL}$ with respect to
@@ -680,7 +680,7 @@ variable, we take the logarithm of Equation~\ref{eq:Lbinom}:
 -\frac{k}{p^2} - \frac{n-k}{(1-p)^2}
 \]
 
-At the maximum likelihood estimate $\hat{p}=n/k$
+At the maximum likelihood estimate $\hat{p}=k/n$
 (Equation~\ref{eq:phat}), this becomes:
 \[
 \left.\frac{\partial^2\mathcal{LL}}{\partial{p^2}}\right|_{\hat{p}} =

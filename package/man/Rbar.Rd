@@ -12,7 +12,7 @@ Rbar(trd, plg = 0, option = 0, degrees = FALSE)
 \code{degrees=FALSE}).}
 
 \item{plg}{(optional) plunge angle, in degrees, between 0 and 90
-(if \code{degrees=TRUE}) or between 0 and \eqn{2\pi} (if
+(if \code{degrees=TRUE}) or between 0 and \eqn{\pi/2} (if
 \code{degrees=FALSE}).}
 
 \item{option}{scalar. If \code{option=0}, then \code{plg} is

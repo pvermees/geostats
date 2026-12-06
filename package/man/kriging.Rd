@@ -19,9 +19,11 @@ points at which the \code{z}-values are to be evaluated.}
 \item{yi}{scalar or vector with the \code{y}-coordinates of the
 points at which the \code{z}-values are to be evaluated.}
 
-\item{svm}{output of the \code{\link{semivariogram}} function, a
-3-element vector with the sill, nugget and range of the
-semivariogram fit.}
+\item{svm}{output of the \code{\link{semivariogram}} function,
+i.e. a list containing (among other things) the name of the
+semivariogram model (item \code{model}) and a 3-element vector
+with the sill, nugget and range of the semivariogram fit (item
+\code{snr}).}
 
 \item{grid}{logical. If \code{TRUE}, evaluates the kriging
 interpolator along a regular grid of values defined by
@@ -33,7 +35,9 @@ kriging estimate.}
 \value{
 either a vector (if \code{grid=FALSE}) or a matrix (if
     \code{grid=TRUE}) of kriging interpolations. In the latter
-    case, values that are more than 10\% out of the data range are
+    case, the matrix has \code{length(xi)} rows and
+    \code{length(yi)} columns, and grid points that fall more than
+    5\% of the data range outside the convex hull of the data are
     given \code{NA} values.
 }
 \description{

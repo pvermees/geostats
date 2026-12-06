@@ -37,7 +37,7 @@ Mode <- function(x,categorical=FALSE){
 #' skew(catchments$vegetation)
 #' @export
 skew <- function(x){
-    mean((x-mean(x))^3)/(length(x)*stats::sd(x)^3)
+    mean((x-mean(x))^3)/stats::sd(x)^3
 }
 
 #' @title generate bivariate random data

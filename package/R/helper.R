@@ -129,15 +129,15 @@ colourplot <- function (x, y, z, X, Y, Z, nlevels=20, colspec=hcl.colors,
     ylim <- ylim + dy*c(-1,1)/20
     zlim <- zlim + dz*c(-1,1)/100
     levels <- seq(from=zlim[1],to=zlim[2],length.out=nlevels)
-    dl <- diff(zlim)
-    levcol <- colspec(nlevels)
+    levcol <- colspec(nlevels-1) # one colour per contour interval
     if (pnts & length(Z)>1){
-        ci <- ceiling(nlevels*(Z-levels[1])/dl)
+        ci <- findInterval(Z,levels,all.inside=TRUE)
         ptscol <- levcol[ci]
     } else {
         ptscol <- 'white'
     }
-    mar.orig <- par("mar")
+    mar.orig <- (par.orig <- par(c("mar", "las", "mfrow")))$mar
+    on.exit(par(par.orig))
     w <- (3 + mar.orig[2L]) * par("csi") * 2.54
     layout(matrix(c(2, 1), ncol = 2L), widths = c(1, lcm(w)))
     par(las = las)
