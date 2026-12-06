@@ -221,7 +221,7 @@ like a matrix:
 Read data from a \texttt{.csv} file:
 
 \begin{console}
-> myframe2 <- read.csv(file='timescale.csv',header=TRUE)
+> myframe2 <- read.csv(file='timescale.csv')
 \end{console}
 
 Type \texttt{myframe2} at the command prompt to verify that the
@@ -1523,11 +1523,11 @@ This script produces the same output as the first panel of
   same output but use different algebraic
   algorithms\footnote{\texttt{prcomp} uses singular value
   decomposition, whereas \texttt{princomp} uses an eigen
-  decomposition.}. Applying \texttt{prcomp} to the US arrests data to
-  produce the biplot shown in Figure~\ref{fig:USArrests}:
+  decomposition.}. Applying \texttt{princomp} to the US arrests data
+  to produce the biplot shown in Figure~\ref{fig:USArrests}:
 
 \begin{script}
-pc <- prcomp(USArrests,scale=TRUE)
+pc <- prcomp(USArrests,scale.=TRUE)
 biplot(pc)
 \end{script}
 
@@ -1676,7 +1676,7 @@ flower is \textit{versicolor}, and a 24\% chance that it is
 
 \begin{script}
 library(rpart)
-tree <- rpart(Species ~ ., data=iris, method="class")
+tree <- rpart(Species ~ ., data=iris)
 plot(tree)
 text(tree)
 \end{script}
@@ -1699,7 +1699,7 @@ step~\ref{it:LDA}, the class probabilities are:
 \noindent which leads to the following classification:
 
 \begin{console}
-> predict(object=tree,newdata=newflower,type='class')
+> predict(object=tree,newdata=newflower)
          1 
 versicolor 
 \end{console}
