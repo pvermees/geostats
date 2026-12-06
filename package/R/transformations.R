@@ -1,7 +1,7 @@
 #' @title logistic transformation
 #' @description Maps numbers from [0,1] to [\eqn{-\infty,+\infty}] and
 #'     back.
-#' @param x a vector of real numbers (strictly positive if
+#' @param x a vector of real numbers (strictly between 0 and 1 if
 #'     \code{inverse=FALSE}) or an object of class \code{density}.
 #' @param inverse logical. If \code{inverse=FALSE}, returns
 #'     \eqn{\ln\!\left[\frac{x}{1-x}\right]}; otherwise returns
@@ -21,24 +21,24 @@ logit <- function(x,...){ UseMethod("logit",x) }
 logit.default <- function(x,inverse=FALSE,...){
     if (inverse){
         out <- exp(x)/(exp(x)+1)
-    } else if (all(x>0)){
+    } else if (all(x>0 & x<1)){
         out <- log(x/(1-x),...)
     } else {
-        stop('Cannot apply the logit transformation to negative values.')
+        stop('The logit transformation is only defined for values between 0 and 1.')
     }
     out
 }
 #' @rdname logit
 #' @export
 logit.density <- function(x,inverse=TRUE,...){
-    if (inverse | all(x$x>0)){
+    if (inverse | all(x$x>0 & x$x<1)){
         out <- x
         out$x <- logit(x$x,inverse=inverse,...)
         dxin <- diff(x$x)
         dxout <- diff(out$x)
         out$y <- c(dxin,utils::tail(dxin,1))*x$y/c(dxout,utils::tail(dxout,1))
     } else {
-        stop('Cannot apply the logit transformation to negative values.')
+        stop('The logit transformation is only defined for values between 0 and 1.')
     }
     out
 }
@@ -71,7 +71,8 @@ exp.density <- function(x){
 #' @description Maps compositional data from an n-dimensional simplex
 #'     to an n-dimensional Euclidean space with Aitchison's centred
 #'     logratio transformation.
-#' @param dat an \code{n x m} matrix
+#' @param dat an \code{n x m} matrix or data frame (or an
+#'     \code{m}-element vector), in which each row is a composition
 #' @param inverse logical. If \code{TRUE}, applies the inverse clr
 #'     tranformation
 #' @return an \code{n x m} matrix
@@ -88,15 +89,15 @@ clr <- function(dat,inverse=FALSE){
     if (hasClass(dat,'matrix','data.frame')){
         d <- dat
     } else {
-        d <- matrix(dat,nrow=1)
+        d <- matrix(dat,nrow=1,dimnames=list(NULL,names(dat)))
     }
     if (inverse){
         edat <- exp(d)
         sdat <- rowSums(edat)
-        out <- apply(edat,MARGIN=2,FUN='/',sdat)
+        out <- sweep(edat,MARGIN=1,STATS=sdat,FUN='/')
     } else {
         lg <- rowMeans(log(d))
-        out <- apply(log(d),MARGIN=2,FUN='-',lg)
+        out <- sweep(log(d),MARGIN=1,STATS=lg,FUN='-')
     }
     as.matrix(out)
 }
@@ -105,12 +106,16 @@ clr <- function(dat,inverse=FALSE){
 #' @description Maps compositional data from an \eqn{n}-dimensional
 #'     simplex to an (\eqn{n-1})-dimensional Euclidean space with
 #'     Aitchison's additive logratio transformation.
-#' @param dat an \eqn{n} column data frame or matrix
+#' @param dat an \eqn{m \times n} data frame or matrix (or an
+#'     \eqn{n}-element vector), in which each of the \eqn{m} rows is
+#'     a composition with \eqn{n} components (if
+#'     \code{inverse=FALSE}) or a vector of \eqn{n} logratios (if
+#'     \code{inverse=TRUE}).
 #' @param inverse if \code{TRUE}, applies the inverse alr
 #'     tranformation
-#' @return If \code{inverse=FALSE}, returns an \eqn{(n-1) \times m}
-#'     matrix of logratios; otherwise returns an \eqn{(n+1) \times m}
-#'     matrix of compositional data whose columns add up to 1.
+#' @return If \code{inverse=FALSE}, returns an \eqn{m \times (n-1)}
+#'     matrix of logratios; otherwise returns an \eqn{m \times (n+1)}
+#'     matrix of compositional data whose rows add up to 1.
 #' @examples
 #' xyz <- rbind(c(0.03,99.88,0.09),
 #'              c(70.54,25.95,3.51),
@@ -134,7 +139,7 @@ alr <- function(dat,inverse=FALSE){
         den <- 1+rowSums(exp(d),na.rm=TRUE)
         out <- sweep(num,1,den,'/')   
     } else {
-        out <- sweep(log(dat[,-1]),1,log(dat[,1]),'-')
+        out <- sweep(log(d[,-1,drop=FALSE]),1,log(d[,1]),'-')
     }
     if (!is.null(cnames))
         colnames(out) <- LRlabels(cnames,inverse=inverse)

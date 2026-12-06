@@ -112,7 +112,7 @@ durations:
 \end{minipage}
 \begin{minipage}[t][][t]{.65\textwidth}
   \captionof{figure}{Collect $n=2$ randomly chosen events from the
-    original dasaset of geyser eruptions with replacement and add
+    original dataset of geyser eruptions with replacement and add
     their durations together. Repeat to create a new dataset of
     $N=500$ values.  The KDE of this distribution has not two but
     three modes at 4 ($=2\times{2}$), 6.5 ($=2+4.5$), and 9
@@ -158,8 +158,8 @@ following PDF:
 \emph{sum} of $n$ randomly selected values converges to a Gaussian
 distribution, provided that $n$ is large enough. This convergence is
 guaranteed \textit{regardless of the distribution of the original
-  data}.  This mathematical law is called the \textbf{Central Limit
-  Theorem}.\medskip
+  data}, provided that this distribution has a finite variance.  
+This mathematical law is called the \textbf{Central Limit Theorem}.\medskip
 
 The Gaussian distribution is known as the normal distribution because
 it naturally arises from \emph{additive processes}, which are very
@@ -377,7 +377,7 @@ setting it to zero:
 \begin{equation}
   \begin{split}
     \left.\frac{\partial{\mathcal{LL}}}{\partial{\mu}}\right|_{\hat{\mu}} & =
-    - \sum\limits_{i=1}^{n} \frac{x_i-\hat{\mu}}{\sigma^2} = 0 \\
+    \sum\limits_{i=1}^{n} \frac{x_i-\hat{\mu}}{\sigma^2} = 0 \\
     & \Rightarrow n\hat{\mu} - \sum\limits_{i=1}^{n} x_i = 0 \\
     & \Rightarrow \hat{\mu} = \frac{1}{n}\sum\limits_{i=1}^{n}x_i
   \end{split}

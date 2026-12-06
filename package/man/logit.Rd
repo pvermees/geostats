@@ -13,7 +13,7 @@ logit(x, ...)
 \method{logit}{density}(x, inverse = TRUE, ...)
 }
 \arguments{
-\item{x}{a vector of real numbers (strictly positive if
+\item{x}{a vector of real numbers (strictly between 0 and 1 if
 \code{inverse=FALSE}) or an object of class \code{density}.}
 
 \item{...}{optional arguments to the \code{log} function.}

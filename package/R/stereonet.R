@@ -1,15 +1,15 @@
 #' @title stereonet
 #' @description Plots directional data on a Wulff or Schmidt
-#'     stereonet. The Wulff equal angle polar Lambert projection
-#'     preserves the shape of objects and is often used to visualise
-#'     structural data.  The Schmidt equal area polar Lambert
-#'     projection preserves the size of objects and is more popular in
-#'     mineralogy.
+#'     stereonet. The Wulff net is an equal angle (stereographic)
+#'     projection, which preserves the shape of objects and is often
+#'     used in crystallography and mineralogy. The Schmidt net is an
+#'     equal area (Lambert azimuthal) projection, which preserves the
+#'     size of objects and is more popular in structural geology.
 #' @param trd trend angle, in degrees, between 0 and 360 (if
 #'     \code{degrees=TRUE}) or between 0 and \eqn{2\pi} (if
 #'     \code{degrees=FALSE}).
 #' @param plg plunge angle, in degrees, between 0 and 90 (if
-#'     \code{degrees=TRUE}) or between 0 and \eqn{2\pi} (if
+#'     \code{degrees=TRUE}) or between 0 and \eqn{\pi/2} (if
 #'     \code{degrees=FALSE}).
 #' @param option scalar. If \code{option=1} or \code{option=4}, then
 #'     \code{trd} is the azimuth and \code{plg} is the dip; if
@@ -22,7 +22,7 @@
 #' @param add logical. If \code{TRUE}, adds to an existing stereonet.
 #' @param wulff logical. If \code{FALSE}, produces a Schmidt net.
 #' @param degrees logical. If \code{FALSE}, assumes that
-#'     \code{azimuth} and \code{dip} are in radians.
+#'     \code{trd}, \code{plg} (and \code{coneAngle}) are in radians.
 #' @param show.grid logical. If \code{TRUE}, decorates the plot with a
 #'     grid of great and small circles.
 #' @param grid.col colour of the grid.
@@ -314,12 +314,16 @@ GreatCircle <- function(strike,dip,wulff=TRUE){
     tpa <- pole(strike,dip,option=2)
     trd <- strike
     plg <- 0
-    rot <- seq(from=.Machine$double.xmin,to=180*pi,length=180)
+    rot <- seq(from=.Machine$double.xmin,to=pi,length=180)
     out <- matrix(0,nrow=180,ncol=2)
-    for (i in 1:180){
+    for (i in 1:179){
         rtp <- Rotate(tpa[1],tpa[2],rot[i],trd,plg,'a')
         out[i,] <- StCoordLine(rtp[1],rtp[2],wulff=wulff)
     }
+    # the two end points of a great circle are diametrically opposite
+    # horizontal lines; computing the last one by rotation is ambiguous
+    # because rounding errors can flip it to the starting point
+    out[180,] <- -out[1,]
     out
 }
 

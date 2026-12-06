@@ -12,7 +12,10 @@ uncertainties of the X-values, the Y-values, the analytical
 uncertainties of the Y-values, and (optionally) the correlation
 coefficients of the X- and Y-values.}
 
-\item{alpha}{cutoff value for confidence intervals.}
+\item{alpha}{cutoff value for confidence intervals. The
+confidence band around the best fit line and the error
+ellipses of the scatter plot are drawn at a
+\eqn{100(1-\alpha)\%} confidence level.}
 
 \item{plot}{logical. If true, creates a scatter plot of the data
 with the best fit line shown on it.}
@@ -20,7 +23,9 @@ with the best fit line shown on it.}
 \item{fill}{the fill colour of the error ellipses. For additional
 plot options, use the \code{IsoplotR} package.}
 
-\item{...}{optional arguments for the scatter plot.}
+\item{...}{optional arguments for the scatter plot, which are
+passed on to the generic \code{points} function (e.g.,
+\code{pch}, \code{cex} or \code{col}).}
 }
 \value{
 A two-element list of vectors containing:

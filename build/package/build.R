@@ -1,4 +1,4 @@
-setwd('~/Documents/Programming/R/geostats/build/package/')
+setwd('~/git/geostats/build/package/')
 
 catchments <- data.frame(
     lithology=c('basalt','granite','basalt','sandstone','shale',

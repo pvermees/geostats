@@ -42,8 +42,8 @@ Forming two sets of ratios by dividing $A$ by $B$ and $B$ by $A$:
     & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
     $A/B$ & 1.30 & 2.10 & 0.83 & 2.40 & 0.26 &
     1.80 & 1.30 & 0.67 & 1.70 & 0.079 \\
-    $B/A$ & 0.78 & 0.47 & 1.20 & 0.42 & 3.80 &
-    0.55 & 0.76 & 1.50 & 0.60 & 13.0  \\
+    $B/A$ & 0.78 & 0.49 & 1.20 & 0.42 & 3.80 &
+    0.56 & 0.77 & 1.50 & 0.60 & 13.0  \\
   \end{tabular}
 \end{center}
 
@@ -54,10 +54,10 @@ Simple arithmetic dictates that the reciprocal of $A/B$ equals $B/A$:
     & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
     $A/B$ & 1.30 & 2.10 & 0.83 & 2.40 & 0.26 &
     1.80 & 1.30 & 0.67 & 1.70 & 0.079 \\
-    $B/A$ & 0.78 & 0.47 & 1.20 & 0.42 & 3.80 &
-    0.55 & 0.76 & 1.50 & 0.60 & 13.0 \\
-    $1/(A/B)$ & 0.78 & 0.47 & 1.20 & 0.42 & 3.80 &
-    0.55 & 0.76 & 1.50 & 0.60 & 13.0
+    $B/A$ & 0.78 & 0.49 & 1.20 & 0.42 & 3.80 &
+    0.56 & 0.77 & 1.50 & 0.60 & 13.0 \\
+    $1/(A/B)$ & 0.78 & 0.49 & 1.20 & 0.42 & 3.80 &
+    0.56 & 0.77 & 1.50 & 0.60 & 13.0
   \end{tabular}
 \end{center}
 
@@ -67,9 +67,9 @@ However when we calculate the mean of the ratios:
   \begin{tabular}{c|cccccccccc|c}
     & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & mean \\ \hline
     $A/B$ & 1.30 & 2.10 & 0.83 & 2.40 & 0.26 & 1.80 &
-    1.30 & 0.67 & 1.70 & 0.079 & 1.20 \\
-    $B/A$ & 0.78 & 0.47 & 1.20 & 0.42 & 3.80 & 0.55 &
-    0.76 & 1.50 & 0.60 & 13.0 & 2.30  \\
+    1.30 & 0.67 & 1.70 & 0.079 & 1.23 \\
+    $B/A$ & 0.78 & 0.49 & 1.20 & 0.42 & 3.80 & 0.56 &
+    0.77 & 1.50 & 0.60 & 13.0 & 2.27  \\
   \end{tabular}
 \end{center}
 
@@ -77,8 +77,8 @@ then we find that the mean of $A/B$ does \emph{not} equal the
 reciprocal of the means of $B/A$!
 \[
 \begin{split}
-  \frac{1}{\overline{A/B}} & = \frac{1}{1.20} = 0.81 \neq 2.30 = \overline{B/A} \\
-  \mbox{and~}\frac{1}{\overline{B/A}} & = \frac{1}{2.30} = 0.44 \neq 1.20 = \overline{A/B} \\
+  \frac{1}{\overline{A/B}} & = \frac{1}{1.23} = 0.81 \neq 2.27 = \overline{B/A} \\
+  \mbox{and~}\frac{1}{\overline{B/A}} & = \frac{1}{2.27} = 0.44 \neq 1.23 = \overline{A/B} \\
 \end{split}
 \]
 
@@ -87,10 +87,10 @@ The solution to the ratio averaging conundrum is to take logarithms:
 \begin{center}
   \begin{tabular}{c|cccccccccc}
     & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
-    $\ln[A/B]$ & 0.25 & 0.75 & -0.18 & 0.86 & -1.30 &
-    0.59 & 0.27 & -0.41 & 0.50 & -2.50 \\
-    $\ln[B/A]$ & -0.25 & -0.75 & 0.18 & -0.86 & 1.30 &
-    -0.59 & -0.27 & 0.41 & -0.50 & 2.50 \\
+    $\ln[A/B]$ & 0.25 & 0.72 & -0.19 & 0.87 & -1.30 &
+    0.59 & 0.27 & -0.41 & 0.51 & -2.50 \\
+    $\ln[B/A]$ & -0.25 & -0.72 & 0.19 & -0.87 & 1.30 &
+    -0.59 & -0.27 & 0.41 & -0.51 & 2.50 \\
   \end{tabular}
 \end{center}
 
@@ -100,16 +100,16 @@ Taking the average of the logarithms and exponentiating produces a
 \begin{center}
   \begin{tabular}{c|cccccccccc|c}
     &  mean & exp[mean] \\ \hline
-    $\ln[A/B]$ & -0.12 & 0.88 \\
-    $\ln[B/A]$ & 0.12 & 1.13 \\
+    $\ln[A/B]$ & -0.13 & 0.88 \\
+    $\ln[B/A]$ & 0.13 & 1.14 \\
   \end{tabular}
 \end{center}
 
 We then find that:
 \[
 \begin{split}
-  \frac{1}{g(A/B)} & = \frac{1}{0.88} = 1.13 = g(B/A) \\
-  \mbox{and~}\frac{1}{g(B/A)} & = \frac{1}{1.13} = 0.88 = g(A/B) \\
+  \frac{1}{g(A/B)} & = \frac{1}{0.88} = 1.14 = g(B/A) \\
+  \mbox{and~}\frac{1}{g(B/A)} & = \frac{1}{1.14} = 0.88 = g(A/B) \\
 \end{split}
 \]
 
@@ -166,7 +166,7 @@ instinct is to calculate the arithmetic mean of their A--CN--K values:
   &\overline{\mbox{Al}_2\mbox{O}_3} =
   \sum\limits_{i=1}^{20} (\mbox{Al}_2\mbox{O}_3)_i/20 = 0.763 \\
   &\overline{\mbox{CaO} + \mbox{Na}_2\mbox{O}} =
-  \sum\limits_{i=1}^{20} (\mbox{CaO}_2+\mbox{Na}_2\mbox{O})_i/20 = 0.141 \\
+  \sum\limits_{i=1}^{20} (\mbox{CaO}+\mbox{Na}_2\mbox{O})_i/20 = 0.141 \\
   &\overline{\mbox{K}_2\mbox{O}} =
   \sum\limits_{i=1}^{20} (\mbox{K}_2\mbox{O})_i/20 = 0.096
 \end{split}
@@ -201,7 +201,7 @@ calculate the standard deviation of the A--CN--K values:
     \frac{\left[(\mbox{Al}_2\mbox{O}_3)_i - 0.763\right]^2}{19}} = 0.0975 \\
   &s[\mbox{CaO} + \mbox{Na}_2\mbox{O}] =
   \sqrt{\sum\limits_{i=1}^{20}
-    \frac{\left[(\mbox{CaO}_2+\mbox{Na}_2\mbox{O})_i - 0.141\right]^2}{19} } = 0.142 \\
+    \frac{\left[(\mbox{CaO}+\mbox{Na}_2\mbox{O})_i - 0.141\right]^2}{19} } = 0.142 \\
   &s[\mbox{K}_2\mbox{O}] =
   \sqrt{\sum\limits_{i=1}^{20}
     \frac{\left[(\mbox{K}_2\mbox{O})_i - 0.096\right]^2}{19}} = 0.0926
@@ -306,9 +306,9 @@ dimensions worth of information. The bivariate logratio variables more
 faithfully represent the true information content of the compositional
 data. The logratio transformation can easily be generalised from three
 to more variables. For example, four-component compositional datasets
-are constrained within a three dimensional triangle or tetrahaedron.
+are constrained within a three dimensional triangle or tetrahedron.
 The general mathematical term for a constrained dataspace like a
-ternary diagram or tetrahaedron is the \textbf{simplex}.  The additive
+ternary diagram or tetrahedron is the \textbf{simplex}.  The additive
 logratio transformation maps data from the simplex to an ordinary
 Euclidean data space.
 
@@ -411,7 +411,7 @@ denominator ($d[2,3]_c$):
       \ln\!\left[\frac{5.00}{25.55}\right]-
       \ln\!\left[\frac{0.92}{26.64}\right]
       \right)^2
-    } = 1.74\\
+    } = 1.73\\
     & \neq 
     \sqrt{
       \left(
@@ -422,7 +422,7 @@ denominator ($d[2,3]_c$):
       \ln\!\left[\frac{25.55}{5.00}\right]-
       \ln\!\left[\frac{26.64}{0.92}\right]
       \right)^2
-    } = 2.46 = d[2,3]_c
+    } = 2.45 = d[2,3]_c
   \end{split}
 \end{equation*}
 
@@ -493,8 +493,8 @@ Equations~\ref{eq:XMY}--\ref{eq:P} yields:
      \left[
       \begin{array}{ccc}
         -4.24 &  0   & 0 \\
-        2.12  & -7.1 & 0 \\
-        2.12  &  7.1 & 0
+        2.12  & -0.71 & 0 \\
+        2.12  &  0.71 & 0
       \end{array}
       \right]
     \left[
@@ -701,9 +701,9 @@ three different A--F--M systems:
 \begin{tabular}{c|cccccc}
   & starting position & $\ln[A_\circ/F_\circ]$ & $\ln[M_\circ/F_\circ]$ &
   $\lambda_A$ & $\lambda_F$ & $\lambda_M$ \\ \hline
-  1 & $i$ & -2 & 1 & 4 & 6 & 8 \\
-  2 & $i$ & -2 & 1 & 4 & 7 & 8 \\
-  3 & $ii$ & 1 & 2 & 4 & 4 & 8 \\
+  1 & $i$ & -2 & 0 & 1 & 4 & 8 \\
+  2 & $i$ & -2 & 0 & 1 & 6 & 8 \\
+  3 & $ii$ & 1 & 2 & 1 & 8 & 8 \\
 \end{tabular}
 \end{center}
   

@@ -7,7 +7,8 @@
 ternary(xyz = NULL, f = rep(1, 3), labels, add = FALSE, type = "p", ...)
 }
 \arguments{
-\item{xyz}{an \code{n x 3} matrix or data frame}
+\item{xyz}{an \code{n x 3} matrix or data frame, a three-element
+vector, or \code{NULL} (to produce an empty ternary diagram)}
 
 \item{f}{a three-element vector of multipliers for \code{xyz}}
 

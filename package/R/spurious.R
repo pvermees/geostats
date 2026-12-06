@@ -50,6 +50,6 @@ ryxy <- function(mx,my,sx,sy,rxy=0){
 #' @rdname rwyxz
 #' @export
 rxzyz <- function(mx,my,mz,sx,sy,sz,rxy=0,rxz=0,ryz=0){
-    rwyxz(mw=my,mx=mx,my=my,mz=mz,sw=sy,sx=sx,sy=sz,sz=sz,
+    rwyxz(mw=my,mx=mx,my=mz,mz=mz,sw=sy,sx=sx,sy=sz,sz=sz,
           rwx=rxy,rwy=ryz,rwz=ryz,rxy=rxz,rxz=rxz,ryz=1)
 }

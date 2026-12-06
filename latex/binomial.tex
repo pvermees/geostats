@@ -108,7 +108,7 @@ Equation~\ref{eq:binom} in terms of $p$ instead of $k$:
 
 This is called the \textbf{likelihood function}. The only difference
 between the probability mass function (Equation~\ref{eq:binom}) and
-the likelihood function (Equation~\ref{eq:Lbinom}) is that former
+the likelihood function (Equation~\ref{eq:Lbinom}) is that the former
 calculates the probability of an outcome $k$ given the parameters $n$
 and $p$, whereas the latter is used to estimate the parameter $p$
 given the data $n$ and $k$. The \emph{most likely} value of $p$ given
@@ -168,7 +168,7 @@ abundance of gold-bearing claims in the prospecting area is $\hat{p} =
 2/5$ (40\%). However the introductory paragraph to this chapter
 mentioned that geological evidence suggests that 2/3 (67\%) of the
 claims should contain gold. Can the discrepancy between the predicted
-and the observed number of successes by attributed to bad luck, or
+and the observed number of successes be attributed to bad luck, or
 does it mean that the geological estimates were wrong? To answer this
 question, we follow a sequence of six steps:
 
@@ -206,7 +206,7 @@ question, we follow a sequence of six steps:
   \begin{center}
   \begin{tabular}{ccccccc}
     k & 0 & 1 & \textit{2} & 3 & 4 & 5 \\ \hline
-    $P(T=k)$ & 0.0041 & 0.0411 & \textit{0.1646} & 0.3292 & 0.3292 & 0.1317 \\
+    $P(T=k)$ & 0.0041 & 0.0412 & \textit{0.1646} & 0.3292 & 0.3292 & 0.1317 \\
     $P({T}\leq{k})$ & 0.0041 & 0.0453 & \textit{0.2099} & 0.5391 & 0.8683 & 1.0000
   \end{tabular}
   \end{center}
@@ -230,7 +230,7 @@ successful claims if $p=2/3$.
   \begin{center}
   \begin{tabular}{ccccccc}
     k & \textbf{0} & \textbf{1} & \textit{2} & 3 & 4 & 5 \\ \hline
-    $P(T=k)$ & 0.0041 & 0.0411 & \textit{0.1646} & 0.3292 & 0.3292 & 0.1317 \\
+    $P(T=k)$ & 0.0041 & 0.0412 & \textit{0.1646} & 0.3292 & 0.3292 & 0.1317 \\
     $P({T}\leq{k})$ & \textbf{0.0041} & \textbf{0.0453} &
     \textit{0.2099} & 0.5391 & 0.8683 & 1.0000
   \end{tabular}
@@ -313,7 +313,7 @@ test, which refers to the fact that $H_{\!A}$ specifies a direction
   \begin{center}
     \begin{tabular}{ccccccc}
       k & 0 & 1 & \textit{2} & 3 & 4 & 5 \\ \hline
-      $P(T=k)$ & 0.0041 & 0.0411 & \textit{0.1646} & 0.3292 & 0.3292 & 0.1317 \\
+      $P(T=k)$ & 0.0041 & 0.0412 & \textit{0.1646} & 0.3292 & 0.3292 & 0.1317 \\
       $P({T}\leq{k})$ & 0.0041 & 0.0453 & \textit{0.2099} &
       0.5391 & 0.8683 & 1.0000 \\
       $P({T}\geq{k})$ & 1.000 & 0.9959 & \textit{0.9547} &
@@ -333,7 +333,7 @@ test, which refers to the fact that $H_{\!A}$ specifies a direction
   \begin{center}
     \begin{tabular}{ccccccc}
       k & \textbf{0} & 1 & \textit{2} & 3 & 4 & 5 \\ \hline
-      $P(T=k)$ & 0.0041 & 0.0411 & \textit{0.1646} & 0.3292 & 0.3292 & 0.1317 \\
+      $P(T=k)$ & 0.0041 & 0.0412 & \textit{0.1646} & 0.3292 & 0.3292 & 0.1317 \\
       $P({T}\leq{k})$ & \textbf{0.0041} & 0.0453 &
       \textit{0.2099} & 0.5391 & 0.8683 & 1.0000 \\
       $P({T}\geq{k})$ & 1.000 & 0.9959 & \textit{0.9547} & 0.7901 & 0.4609 & 0.1317
@@ -520,8 +520,8 @@ the null hypothesis $p=2/3$, using three different sample sizes ($n$):
 \end{enumerate}
 
 In statistical terms, the increase in sample size has increased the
-`power' of the test to reject the hypothesis test. A formal
-mathemathical definition of this concept will be given in
+`power' of the test to reject the null hypothesis. A formal
+mathematical definition of this concept will be given in
 Section~\ref{sec:typeI&II}.
 
 \section{Type-I and type-II errors}
@@ -545,7 +545,7 @@ that is similar to that of a statistical hypothesis test. They are
 faced with a suspect who has either committed a crime or not, and they
 must decide whether to sentence this person or acquit them.  In this
 case our `null hypothesis' is that the accused is innocent.  The jury
-then needs decide whether there is enough evidence to reject this
+then needs to decide whether there is enough evidence to reject this
 hypothesis in favour of the alternative hypothesis, which is that the
 accused is guilty. Casting this process in a second ${2}\times{2}$
 table:
@@ -575,7 +575,7 @@ The probability of committing a type-I error is controlled by one
 parameter:
 
 \begin{enumerate}
-\item {\bf The confidence level $\alpha$}
+\item {\bf The significance level $\alpha$}
   
   Using the customary value of $\alpha=0.05$, there is a 5\% chance of
   committing a type-I error. So even if the null hypothesis is
@@ -584,7 +584,7 @@ parameter:
   not in the legal system! The principle that guilt must be proven
   ``beyond any reasonable doubt'' is akin to choosing a very small
   significance level ($\alpha\ll{0.05}$). However it is never possible
-  to enforce $\alpha=0$ unless all suspects are aquitted, so it is
+  to enforce $\alpha=0$ unless all suspects are acquitted, so it is
   inevitable that some innocent people are convicted.
 \end{enumerate}
 
@@ -618,8 +618,9 @@ things:
   committing a type-II error has dropped to only 26\%.
 
   Finally, consider an end member situation in which the prospecting
-  area does not contain any gold at all ($p=0$). Then the probability
-  of finding gold is obviously zero, because $F(x=2)=0$. Under this
+  area does not contain any gold at all ($p=0$). Then none of the
+  prospectors can find gold, so that $P(k=0|n=5,p=0)=1$ and the
+  outcome is certain to fall in the rejection region. Under this
   trivial scenario, the power of the test is 100\%, and the
   probability of committing a type-II error is zero.
 
@@ -865,10 +866,11 @@ interval are given by:
   \includegraphics[width=\textwidth]{../figures/binomcik2n5.pdf}\medskip
 \end{minipage}
 \begin{minipage}[t][][t]{.35\textwidth}
-  \captionof{figure}{a) the PMFs and b) CDFs of the binomial parameter
-    $p$ given $k=2$ successful claims (dashed lines) out of $n=5$
-    (i.e., $\hat{p}=0.4$), for the lower ($p=0.053$, grey) and upper
-    ($p=0.85$, black) limits of a 95\% confidence interval. Dotted
+  \captionof{figure}{a) the PMFs and b) CDFs of the number of
+    successes $k$ for the lower ($p=0.053$, grey) and upper ($p=0.85$,
+    black) limits of a 95\% confidence interval for the binomial
+    parameter $p$, given $k=2$ successful claims (dashed lines) out of
+    $n=5$ (i.e., $\hat{p}=0.4$). Dotted
     horizontal lines mark the 0.025 and 0.975 confidence
     levels.\medskip}
   \label{fig:binomcik2n5}

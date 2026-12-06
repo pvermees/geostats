@@ -43,10 +43,10 @@ surrounding data to estimate the Zn-concentration at this new
 location? Or, bearing in mind the idiosyncrasies of compositional data
 that were discussed in chapter~\ref{ch:compositional}: can we estimate
 the logarithm\footnote{Strictly speaking, a logratio transformation
-($z = \ln[Zn] - \ln[10^6 - Zn]$) would be even better but because the
-Zn-concentrations are so low, we can ignore the theoretical upper
-limit of the concentration range.} of the Zr-concentration ($z$ in
-Table~\ref{tab:Meuse}) at this new location?
+($z = \ln[\mbox{Zn}] - \ln[10^6 - \mbox{Zn}]$) would be even better
+but because the Zn-concentrations are so low, we can ignore the
+theoretical upper limit of the concentration range.} of the
+Zn-concentration ($z$ in Table~\ref{tab:Meuse}) at this new location?
 
 \noindent\begin{minipage}[t][][b]{.55\textwidth}
 \includegraphics[width=\textwidth]{../figures/meusepoints.pdf}
@@ -74,7 +74,7 @@ dataset:
 1  &  0 &71 & 120 & 260 & 370 & 470 & 260 & 250 & 380 & 470 & $\ldots$ &3400 \\
 2  &  ~ & 0 &140& 280 & 360 & 470 & 230 & 200 & 330 & 440 & $\ldots$ &3400 \\
 3  &  ~ & ~ & 0 & 140 & 250 & 360 & 170 & 220 & 320 & 380 & $\ldots$ &3400 \\
-4  &  ~ & ~ & ~ &  0  & 150 & 240 & 180 & 300 & 350 & 320 & $\ldots$ &3400 \\
+4  &  ~ & ~ & ~ &  0  & 154 & 240 & 180 & 300 & 350 & 320 & $\ldots$ &3400 \\
 5  &  ~ & ~ & ~ & ~   &  0  & 110 & 150 & 280 & 270 & 180 & $\ldots$ &3200 \\
 6  &  ~ & ~ & ~ & ~   & ~   &  0 & 250 & 380 & 330 & 180 & $\ldots$ &3200 \\
 7  &  ~ & ~ & ~ & ~   & ~   & ~  &  0 & 140 & 170 & 210 & $\ldots$ &3200 \\
@@ -122,9 +122,9 @@ from each other:
 1 &  0 & \boxed{71} & \boxed{120} & 260 & 370 & 470 & 260 & 250 & 380 & 470 & $\ldots$ & 3400 \\
 2 & \boxed{0.11} & 0 & \boxed{140} & 280 & 360 & 470 & 230 & 200 & 330 & 440 & $\ldots$ & 3400 \\
 3 & \boxed{0.47} & \boxed{0.58} & 0 & \boxed{140} & 250 & 360 & {170} & 220 & 320 & 380 & $\ldots$ & 3400 \\
-4 & 1.4 & 1.5 & \boxed{0.91} & 0 & \boxed{150} & 240 & 180 & 300 & 350 & 320 & $\ldots$ & 3400 \\
-5 & 1.3 & 1.4 & 0.87 & \boxed{0.046} & 0  & \boxed{110} & \boxed{150} & 280 & 270 & {180} & $\ldots$ & 3200 \\
-6 & 1.3 & 1.4 & 0.82 & 0.89 & \boxed{0.044} & 0 & 250 & 380 & 330 & {180} & $\ldots$ & 3200 \\
+4 & 1.4 & 1.5 & \boxed{0.91} & 0 & 154 & 240 & 180 & 300 & 350 & 320 & $\ldots$ & 3400 \\
+5 & 1.3 & 1.4 & 0.87 & 0.046 & 0  & \boxed{110} & \boxed{150} & 280 & 270 & {180} & $\ldots$ & 3200 \\
+6 & 1.3 & 1.4 & 0.82 & 0.089 & \boxed{0.044} & 0 & 250 & 380 & 330 & {180} & $\ldots$ & 3200 \\
 7 & 1.1 & 1.2 & 0.62 & 0.30 & \boxed{0.25} & 0.21 & 0 & \boxed{140} & {170} & 210 & $\ldots$ & 3200 \\
 8 & 0.92 & 1.0 & 0.46 & 0.46 & 0.41 & 0.37 & \boxed{0.16} & 0  & \boxed{140} & 280 & $\ldots$ & 3200 \\
 9 & 1.1 & 1.2 & 0.61 & 0.30 & 0.25 & 0.21 & 0.0029 & \boxed{0.16} & 0 & {180} & $\ldots$ & 3100 \\
@@ -151,11 +151,11 @@ a distance (or `lag') $h$ of each other, and $\{z_{i[k]},z_{j[k]}\}$
 are the ln(Zn) values for the $k$\textsuperscript{th} sample pair.
 For the data shown in Table~\ref{tab:h=100}, there are 166 sample
 pairs that fall within a distance of 150~m of each other (of which
-only 9 are shown due to space constraints), and the sample
+only 8 are shown due to space constraints), and the sample
 semivariance equals:
 \[
 \gamma[0<h\leq{150}] =
-\frac{0.11^2 + 0.47^2 + 0.58^2 + \ldots}{2 \times 166} = 0.10
+\frac{0.11^2 + 0.47^2 + 0.58^2 + \ldots}{2 \times 166} = 0.15
 \]
 
 We can repeat this calculation for all sample pairs that are within a
@@ -167,8 +167,8 @@ distance of 150 to 300 metres of each other:
 1  &  0 & 71 & 120 & \boxed{260} & {370} & 470 & \boxed{260} & \boxed{250} & 380 & 470 & $\ldots$ & 3400 \\
 2 & 0.11 & 0 & 140 & \boxed{280} & {360} & 470 & \boxed{230} & \boxed{200} & {330} & 440 & $\ldots$ & 3400 \\
 3 & 0.47 & 0.58 & 0 & 140 & \boxed{250} & {360} & \boxed{170} & \boxed{220} & {320} & {380} & $\ldots$ & 3400 \\
-4 & \boxed{1.4} & \boxed{1.5} & 0.91  & 0 & 150 & \boxed{240} & \boxed{180} & \boxed{300} & {350} & {320} & $\ldots$ & 3400 \\
-5 & 1.3 & 1.4 & \boxed{0.87} & 0.046 & 0 & 110 & 150 & \boxed{280} & \boxed{270} & \boxed{180} & $\ldots$ & 3200 \\
+4 & \boxed{1.4} & \boxed{1.5} & 0.91  & 0 & \boxed{154} & \boxed{240} & \boxed{180} & \boxed{300} & {350} & {320} & $\ldots$ & 3400 \\
+5 & 1.3 & 1.4 & \boxed{0.87} & \boxed{0.046} & 0 & 110 & 150 & \boxed{280} & \boxed{270} & \boxed{180} & $\ldots$ & 3200 \\
 6 & 1.3 & 1.4 & 0.82 & \boxed{0.089} & 0.044 & 0 & \boxed{250} & {380} & {330} & \boxed{180} & $\ldots$ & 3200 \\
 7 & \boxed{1.1} & \boxed{1.2} & \boxed{0.62} & \boxed{0.30} & 0.25 & \boxed{0.21} & 0 & 140 & \boxed{170} & \boxed{210} & $\ldots$ & 3200 \\
 8 & \boxed{0.92} & \boxed{1.0} & \boxed{0.46} & \boxed{0.46} & \boxed{0.41} & 0.37 & 0.16 & 0  & 140 & \boxed{280} & $\ldots$ & 3200 \\
@@ -252,7 +252,7 @@ equations to do this, such as the spherical model:
 \label{fig:semivariogramfit}
 \endgroup
 
-Equations~\ref{eq:semivariogramexponential}--\ref{eq:semivariogramspherical}
+Equations~\ref{eq:semivariogramspherical}--\ref{eq:semivariogramgaussian}
 contain three parameters:
 
 \begin{enumerate}
@@ -288,7 +288,7 @@ contain three parameters:
 \section{Kriging interpolation}
 \label{sec:kriging}
 
-The kriging method is named after the South Afrian mining geologist
+The kriging method is named after the South African mining geologist
 Danie Gerhardus Krige, who laid the foundations for the method in his
 Master's thesis.  Given the best analytical fit to the semivariogram,
 the kriging algorithm interpolates the data between the measurements
@@ -348,8 +348,8 @@ h_{i,j} = \sqrt{(x_i-x_j)^2 + (y_i-y_j)^2}
 \end{equation}
 
 Fitting a spherical variogram to the Meuse dataset yields a nugget
-$c_n = 0.035$, a sill $c_s = 0.64$ and a range $c_r =
-892$~metres. Fitting a kriging model to location
+$c_n = 0.098$, a sill $c_s = 0.64$ and a range $c_r =
+954$~metres. Fitting a kriging model to location
 $\{x_\circ=179850,y_\circ=331650\}$ of Figure~\ref{fig:meusepoints}
 then yields the following results:
 \begin{equation}
@@ -368,22 +368,22 @@ then yields the following results:
   =
   \left[
     \begin{array}{@{}c@{}}
-      0.0022 \\
-      -0.00030 \\
-      0.00022 \\
+      0.00045 \\
+      -0.00038 \\
+      -0.00020 \\
       \vdots \\
-      -0.028 \\
+      0.018 \\
       \vdots \\
-      0.0019 \\
-      0.0015
+      -0.0011 \\
+      0.0011
     \end{array}
     \right]
   =
   \left[
     \begin{array}{c@{}c@{~}c@{~}c@{~}c@{~}c@{~}c@{~}c@{}}
-      0 & 0.11  & 0.15  & \ldots & 0.64   & \ldots & 0.64   & 1 \\
-      0.11  & 0 & 0.18  & \ldots & 0.64   & \ldots & 0.64   & 1 \\
-      0.15  & 0.18  & 0 & \ldots & 0.64   & \ldots & 0.64   & 1 \\
+      0 & 0.16  & 0.20  & \ldots & 0.64   & \ldots & 0.64   & 1 \\
+      0.16  & 0 & 0.22  & \ldots & 0.64   & \ldots & 0.64   & 1 \\
+      0.20  & 0.22  & 0 & \ldots & 0.64   & \ldots & 0.64   & 1 \\
       \vdots & \vdots & \vdots & \ddots & \vdots & \ddots & \vdots & \vdots \\
       0.64   & 0.64   & 0.64   & \ldots & 0 & \ldots & 0.64   & 1 \\
       \vdots & \vdots & \vdots & \ddots & \vdots & \ddots & \vdots & \vdots \\
@@ -397,7 +397,7 @@ then yields the following results:
       0.64 \\
       0.64 \\
       \vdots \\
-      0.37 \\
+      0.39 \\
       \vdots \\
       0.64 \\
       1
@@ -407,17 +407,17 @@ then yields the following results:
 
 \noindent in which we can recognise the sill ($c_s = 0.64$) for all
 the sample pairs that are separated by a distance of more than $c_r =
-892$~metres.  Given the 155 (logged) zinc concentration measurements
+954$~metres.  Given the 155 (logged) zinc concentration measurements
 of Table~\ref{tab:Meuse}, the logged zinc concentration of location
 $\{x_\circ=179850,y_\circ=331650\}$ is given by
 \[
-z_\circ = z_{x_\circ,y_\circ} = 0.0022 \times 6.93 - 0.00030 \times 7.04 +
-0.00022 \times 6.46 + \ldots - 0.028 \times 5.93 + \ldots +
-0.0019 \times 5.93 = 5.01
+z_\circ = z_{x_\circ,y_\circ} = 0.00045 \times 6.93 - 0.00038 \times 7.04 -
+0.00020 \times 6.46 + \ldots + 0.018 \times 5.93 + \ldots -
+0.0011 \times 5.93 = 5.15
 \]
 
-\noindent which corresponds to a zinc concentration of $\exp[5.01]$ =
-150~ppm. Repeating the same exercise for a grid of points spanning the
+\noindent which corresponds to a zinc concentration of $\exp[5.15]$ =
+172~ppm. Repeating the same exercise for a grid of points spanning the
 entire sampling area:
 
 \noindent\begin{minipage}[t][][b]{.6\textwidth}
@@ -443,14 +443,14 @@ The uncertainty (variance) of the kriging estimate is given by
 Equation~\ref{eq:krigingweights}. For location
 $\{x_\circ=179850,y_\circ=331650\}$:
 \[
-s(z_\circ)^2 = 0.0015 + 0.64 \times 0.0022 - 0.64 \times
-0.00030 + \ldots = 0.22
+s(z_\circ)^2 = 0.0011 + 0.64 \times 0.00045 - 0.64 \times
+0.00038 + \ldots = 0.27
 \]
 
 Using the error propagation formula for the natural logarithm
 (Equation~\ref{eq:logarithms}), this tells us that the relative
-uncertainty (i.e. the coefficient of variation) of the new measurement
-is $s[z]/z=\sqrt{0.22}=47$\%. Repeating this exercise for the entire
+uncertainty (i.e. the coefficient of variation) of the estimated zinc
+concentration is $s[\mbox{Zn}]/\mbox{Zn} \approx s[z]=\sqrt{0.27}=52$\%. Repeating this exercise for the entire
 grid of $\{x,y\}$-values:
 
 \noindent\begin{minipage}[t][][b]{.6\textwidth}
@@ -488,6 +488,6 @@ that are made by ordinary kriging.  For example:
   fine for the relatively small Meuse dataset ($n=155)$, but for much
   larger datasets, the matrix inversion of
   Equation~\ref{eq:krigingweights} becomes computationally too
-  demanding.  This problem can be solved by interpolationg using only
+  demanding.  This problem can be solved by interpolating using only
   measurements that are reasonably close to the new sample.
 \end{enumerate}

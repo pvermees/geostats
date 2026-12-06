@@ -99,15 +99,15 @@ and $B$ is given by:
   \label{eq:additive}
 \end{equation}
 
-For example the probability of observing two heads for the first
-experiment \emph{or} throwing a two and a six in the second experiment
+For example the probability of observing two heads and one tail for
+the first experiment \emph{or} throwing a two and a six in the second experiment
 is:
 \[
 P\left(H,H,T \cup \mbox{\raisebox{-2pt}{\Cube{2}},\raisebox{-2pt}{\Cube{6}}}\right) =
 \frac{3}{8} + \frac{1}{18} - \frac{3}{144} = \frac{59}{144} = 0.410
 \]
 
-For two mutually exclusive experiments, the third term in
+For two mutually exclusive outcomes, the third term in
 Equation~\ref{eq:additive} disappears. For example, the probability of
 obtaining two heads and one tail \emph{or} throwing three heads is:
 \[
@@ -169,8 +169,8 @@ solution is as follows.
   (sampling with replacement), but only
   $365\times{364}\times{\ldots}\times(n-k+1) = 365!/(365-k)!$ of these sets do
   not overlap (sampling without replacement).
-\item Therefore, the probability that two people's birthdays do
-  not overlap is given by
+\item Therefore, the probability that no two people's birthdays
+  overlap is given by
   \[
   P(\mbox{no overlapping birthdays}) = \frac{365!}{(365-k)!\,365^k}
   \]
@@ -276,7 +276,7 @@ of ways to arrange two heads among three coins is
 \]
 
 \noindent which is the numerator of Equation~\ref{eq:2H1T}; and the
-number of combinations of one $\raisebox{-2pt}{\Cube{1}}$ and one
+number of combinations of one $\raisebox{-2pt}{\Cube{2}}$ and one
 $\raisebox{-2pt}{\Cube{6}}$ is
 \[
 \binom{2}{1} = \frac{2!}{1!1!} = 2
@@ -313,11 +313,11 @@ The \textbf{multiplication law} states that:
 Suppose that 70\% of our field area is covered by Bajocian deposits
 ($P(B)=0.7$), and that 20\% of those Bajocian deposits contain
 ammonite fossils ($P(A|B)=0.2$). Then there is a 14\%
-($=0.7\times{0.2}$) chance that the field area contains Bajocian
-ammonites.\\
+($=0.7\times{0.2}$) chance that a randomly selected part of the field
+area consists of Bajocian deposits that contain ammonite fossils.\\
 
 The \textbf{law of total probability} states that, given $n$ mutually
-exclusive scenarios $B_i$ (for $1\leq{i}\leq{n}$):
+exclusive and exhaustive scenarios $B_i$ (for $1\leq{i}\leq{n}$):
 \begin{equation}
   P(A) = \sum\limits_{i=1}^{n} P(A|B_i) P(B_i)
   \label{eq:totalprob}

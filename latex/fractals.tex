@@ -18,15 +18,15 @@ written.
 \end{minipage}
 
 This distribution is positively skewed (section~\ref{sec:shape}), and
-therefore has a similar appearance as the clast size distribution of
+therefore has a similar appearance as the Ca/Mg distribution of
 Figure~\ref{fig:negativeKDE}. Recall that the skewness of the Ca/Mg
 distribution caused the mean and the median to be very different
 (Figure~\ref{fig:CaMglocation}). This problem was solved by a simple
 logarithmic transformation (Figure~\ref{fig:logKDE}). After taking
-logs, the skewed distribution of clast sizes became symmetric
+logs, the skewed distribution of Ca/Mg ratios became symmetric
 (section~\ref{sec:transformations}).  In fact, we could apply a
-$\chi^2$- or Kolmogorov-Smirnov test to show that the log of the clast
-sizes follows a normal distribution.  This type of skewed
+$\chi^2$- or Kolmogorov-Smirnov test to show that the log of the Ca/Mg
+ratios follows a normal distribution.  This type of skewed
 distribution, which becomes normal after taking logarithms, is called
 a \textbf{lognormal} distribution. Let's see if this procedure also
 works for the earthquake data:\medskip
@@ -45,8 +45,10 @@ The logarithmic transformation has not reduced the skewness of the
 data. This means that the earthquake magnitudes do not follow a
 lognormal distribution. And it also means that logarithms cannot fix
 the discrepancy between the mean and the median. It turns out that the
-distribution of earthquake magnitudes \emph{does not have a
-well-defined mean or median}. This phenomenon is very common in
+earthquake magnitudes follow a different type of distribution, and
+that the energy released by the earthquakes, which increases
+exponentially with magnitude, follows a distribution that \emph{does
+  not have a well-defined mean}. This phenomenon is very common in
 geology.
 
 \section{Power law distributions}
@@ -195,7 +197,7 @@ against the size of the measuring rod on a log-log scale:
     measured with even smaller measuring rods. For example, if we were
     to measure the British coast with a 30~cm long ruler, then this
     would produce a result of
-    $\exp(9.18-0.253\ln[3\times{10}^{-4}])=42,060$~km!  }
+    $\exp(9.18-0.253\ln[3\times{10}^{-4}])=75,500$~km!  }
   \label{fig:loglogbritain}
 \end{minipage}
 
@@ -243,7 +245,7 @@ Figure~\ref{fig:fractaldimbritain}, but a similar slope:\medskip
 \begin{minipage}[t][][t]{.7\textwidth}
   \captionof{figure}{Plotting the number of boxes against their size
     (i.e. width in pixels) on a log-log diagram yields a linear array
-    with a slope of $-1.26$.  This is similar to the value obtained by
+    with a slope of $-1.23$.  This is similar to the value obtained by
     the polygonal line segment method of
     Figure~\ref{fig:fractaldimbritain}.  }
   \label{fig:Britainboxcounts}
@@ -415,7 +417,7 @@ The slope magnitude of the line ($D$, which is independent of the
 logarithmic base) is also known as the \textbf{fractal dimension} of
 the pattern. It is called a \emph{dimension} because it has all the
 characteristics of the spatial dimensions, which can be used to
-chacterise a point ($D=0$), a line ($D=1$), a plane ($D=2$) or a cube
+characterise a point ($D=0$), a line ($D=1$), a plane ($D=2$) or a cube
 ($D=3$). But whereas these traditional notions of dimension are tied
 to integer numbers, the dimensionality of fractals is quantified by
 non-integer \emph{fractions}. Formalising the box-counting procedure
@@ -478,8 +480,8 @@ Consider the following experimental setup:
 \end{minipage}
 \begin{minipage}[t][][t]{.6\textwidth}
   \captionof{figure}{A pendulum is swinging above three magnets. The
-    force ($F_m$) exerted on the pendulum scales with the square of
-    its bob's distance ($|d|$) to the magnets ($F_m(i) \propto
+    force ($F_m$) exerted on the pendulum is inversely proportional to
+    the square of its bob's distance ($|d|$) to the magnets ($F_m(i) \propto
     1/|d(i)|^2$, where $1\leq{i}\leq{3}$ marks each of the magnets).
     The pendulum slows down due to friction ($F_f(i) \propto v$ where
     $v$ is the velocity of the bob) and eventually comes to a
@@ -544,7 +546,7 @@ initial values:
     pattern is simple in the immediate vicinity of the magnets, but
     complex further away. It has all the characteristics of a fractal,
     exhibiting the same level of complexity regardless of scale. The
-    pattern is determinisitic in the sense that the same grid of
+    pattern is deterministic in the sense that the same grid of
     initial conditions produces exactly the same pattern. But it is
     chaotic because even tiny changes in the initial position or
     velocity may produce completely different patterns.  }

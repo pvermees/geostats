@@ -28,7 +28,8 @@ xyz2xy <- function(xyz){
 
 #' @title ternary diagrams
 #' @description Plot points, lines or text on a ternary diagram.
-#' @param xyz an \code{n x 3} matrix or data frame
+#' @param xyz an \code{n x 3} matrix or data frame, a three-element
+#'     vector, or \code{NULL} (to produce an empty ternary diagram)
 #' @param f a three-element vector of multipliers for \code{xyz}
 #' @param labels the text labels for the corners of the ternary
 #'     diagram
@@ -46,7 +47,7 @@ xyz2xy <- function(xyz){
 #' @export
 ternary <- function(xyz=NULL,f=rep(1,3),labels,
                     add=FALSE,type='p',...){
-    if (!hasClass(xyz,'matrix','data.frame')){
+    if (!is.null(xyz) && !hasClass(xyz,'matrix','data.frame')){
         xyz <- matrix(xyz,nrow=1)
     }
     if (!add){
@@ -69,9 +70,9 @@ ternary <- function(xyz=NULL,f=rep(1,3),labels,
             graphics::text(xy[i,,drop=FALSE],labels=lab,pos=position[i],xpd=NA)
         }
     }
-    XYZ <- t(apply(as.matrix(xyz,ncol=3),MARGIN=1,FUN='*',f))
-    XYZ <- apply(XYZ,MARGIN=2,FUN='/',rowSums(XYZ))
     if (!is.null(xyz)){
+        XYZ <- t(apply(as.matrix(xyz,ncol=3),MARGIN=1,FUN='*',f))
+        XYZ <- apply(XYZ,MARGIN=2,FUN='/',rowSums(XYZ))
         if (type=='p'){
             graphics::points(xyz2xy(XYZ),...)
         } else if (type=='l'){

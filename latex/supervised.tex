@@ -36,7 +36,7 @@ class $G$ ($1 \leq G \leq K$) that has the highest \textbf{posterior
   probability} given the data $x$:
 \begin{equation}
   \label{eq:bayesRule}
-  d = \underset{k=1,\ldots,K}{\max} P(G=k|X=x)
+  d = \underset{k=1,\ldots,K}{\operatorname{arg\,max}} P(G=k|X=x)
 \end{equation}
 
 This posterior probability can be calculated using Bayes' Theorem
@@ -65,7 +65,7 @@ Equation~\ref{eq:multiNorm} and taking logarithms,
 Equation~\ref{eq:bayesRule} becomes:
 \begin{equation}
   \label{eq:quadRule}
-  d = \underset{k=1,\ldots,K}{\max}
+  d = \underset{k=1,\ldots,K}{\operatorname{arg\,max}}
   \left[-\frac{1}{2}\ln|\Sigma_k| -
     \frac{1}{2}(x-\mu_k)^T\Sigma_k^{-1}(x-\mu_k)\right]
 \end{equation}
@@ -93,7 +93,7 @@ the classes share the same covariance structure (i.e., $\Sigma_k =
 \Sigma$ for all $k$), then Equation~\ref{eq:bayesRule} simplifies to:
 \begin{equation}
   \label{eq:linRule}
-d = \underset{k=1,\ldots,K}{\max}\left[
+d = \underset{k=1,\ldots,K}{\operatorname{arg\,max}}\left[
 x^T\Sigma^{-1}\mu_k-\frac{1}{2}\mu_k^T\Sigma^{-1}\mu_k \right]
 \end{equation}
 
@@ -186,8 +186,8 @@ Calculate the means of $X$ and $Y$
 \begin{equation}
   \Sigma_w =   \left[
   \begin{array}{@{}cc@{}}
-    84 & 174 \cr
-    174 & 436
+    21 & 43.5 \cr
+    43.5 & 109
   \end{array}
   \right]  
 \end{equation}
@@ -276,7 +276,7 @@ of a PCA analysis for the same dataset.
 \end{minipage}
 \begin{minipage}[t][][t]{.45\textwidth}
   \captionof{figure}{(i) The bivariate toy dataset of
-    Equation~\ref{eq:XY} with indication of the linear dicriminant
+    Equation~\ref{eq:XY} with indication of the linear discriminant
     function (LD) and the first (PC1) and second (PC2) principal
     components. LDA uses the groupings ($X$ and $Y$), PCA ignores
     them. (ii) Projecting the data onto the directions defined by LD,
@@ -284,7 +284,7 @@ of a PCA analysis for the same dataset.
     data. LD is the direction that maximises the between-group
     variance (i.e. the variance of the group means) relative to the
     within-group variance (i.e., the pooled variance of the groups
-    about their means). In contrast, PC1 maximises the overal
+    about their means). In contrast, PC1 maximises the overall
     variance.}
   \label{fig:PCAvsLDA}
 \end{minipage}
@@ -327,7 +327,7 @@ sepal width of 3.0~cm, a petal length of 5.0~cm and a petal width of
     LD1 =
     $0.83\times(6.0-5.84)+1.53\times(3.0-3.06)-2.20\times(5.0-3.76)-2.81\times(1.5-1.20)=-3.53$; and\\
     LD2 =
-    $0.024\times(6.0-5.85)+2.16\times(3.0-3.06)-0.93\times(5.0-3.76)+2.84\times(1.5-1.20)=-0.42$.\\ Plotting these two coordinates on the discrimination diagram of
+    $0.024\times(6.0-5.84)+2.16\times(3.0-3.06)-0.93\times(5.0-3.76)+2.84\times(1.5-1.20)=-0.42$.\\ Plotting these two coordinates on the discrimination diagram of
     Figure~\ref{fig:LDAiris} suggests that the new flower belongs to
     the \textit{versicolor} species.  \\}
   \label{fig:LDAnewiris}
@@ -383,7 +383,9 @@ exhaustively searches all the possible split points $s$ ($-\infty < s
 \end{equation}
 
 \noindent where $p_{\circ}$ and $p_{\bullet}$ are the proportions of
-class~1 and class~2 objects in one half of the partition.
+class~1 and class~2 objects in one half of the partition. The total
+impurity of a split is the sum of the impurities of its two halves,
+weighted by the number of objects that they contain.
 Equation~\ref{eq:Q} is also known as the \textbf{Gini index} of
 diversity.  Figure~\ref{fig:Qtries} evaluates a few possible split
 points using this criterion.  The optimal solution is found by
@@ -471,7 +473,7 @@ possible subtrees of the largest possible tree $T_0$:
 
 \begin{equation}
   \label{eq:Ta}
-  T_{\alpha} = \underset{T \subset T_0}{\min} cp_{\alpha}(T)
+  T_{\alpha} = \underset{T \subset T_0}{\operatorname{arg\,min}} cp_{\alpha}(T)
 \end{equation}
 
 Repeating this procedure for a range of values $0 \leq \alpha <
@@ -488,7 +490,7 @@ bivariate example dataset:
 \begin{minipage}[t][][t]{.7\textwidth}
   \captionof{figure}{A plot of cross validated (CV) prediction error
     versus the number of nodes in the collection of nested subtrees
-    shows a minimum at five splits.  The CV error of small trees is
+    shows a minimum at four splits (i.e. five terminal nodes).  The CV error of small trees is
     caused by bias, whereas the CV error of large tree is a result of
     variance.  There typically exist several trees with CV errors
     close to the minimum. Therefore, a `1-SE rule' is used, i.e.,
@@ -507,7 +509,7 @@ splits and five terminal nodes:
 \begin{minipage}[t][][t]{.3\textwidth}
   \captionof{figure}{The optimal tree for the bivariate test data.
     This tree misclassifies 19 of the 300 samples in the training data
-    (6.3\%). The 10-fold cross validation error is 18\%.\\}
+    (6.3\%). The 10-fold cross validation error is 9.3\%.\\}
   \label{fig:optimalCART}
 \end{minipage}
 

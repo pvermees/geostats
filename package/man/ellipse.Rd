@@ -11,7 +11,8 @@ ellipse(mean, cov, alpha = 0.05, n = 50)
 
 \item{cov}{the \code{2 x 2} covariance matrix of \code{x} and \code{y}}
 
-\item{alpha}{confidence level of the ellipse}
+\item{alpha}{the significance level of the ellipse (e.g.,
+\code{alpha=0.05} produces a 95\% confidence ellipse)}
 
 \item{n}{the number of points at which the ellipse is evaluated}
 }

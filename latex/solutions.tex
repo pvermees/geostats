@@ -238,7 +238,7 @@ increasing $n$:
   
 Again, results may vary slightly between runs. The sample size
 dependency of the mean of means is further investigated in
-Chapter~\ref{sec:stderr}.
+Section~\ref{sec:stderr}.
 
 \item Filling the vector of 500 counts using a for-loop:
 
@@ -293,7 +293,7 @@ You should get ten broadly similar looking box plots.
 \begin{enumerate}
   
 \item An IGSN consists of two parts. The first part consists of one to
-  five letters.  There 26 possible one-letter combinations, $26^2$
+  five letters.  There are 26 possible one-letter combinations, $26^2$
   possible two-letter combinations etc. Therefore, the total number of
   lab identifiers is $\sum_{i=1}^526^i=12,356,630$. The second part
   consists of four letters (A--Z) or numbers (0--9). The total number
@@ -317,7 +317,7 @@ You should get ten broadly similar looking box plots.
 [1] 488864376
 \end{console}
 
-\item Let $A$, $B$ and $C$ stand for for andesite, basalt and
+\item Let $A$, $B$ and $C$ stand for andesite, basalt and
   carbonate, respectively, and let $p_A$, $p_B$ and $p_C$ be their
   respective probabilities in the population (i.e. $p_A=0.3$,
   $p_B=0.2$ and $p_C=0.5$). The probability that none of $n$ clasts
@@ -332,7 +332,7 @@ You should get ten broadly similar looking box plots.
   are missing. For example, if a sample of $n$ clasts does not contain
   any basalt or carbonate, then this means that it contains only
   andesite.  The probability that this happens is $p_A^n$. Similarly,
-  the probabilility of missing both andesite and carbonate is $p_B^n$,
+  the probability of missing both andesite and carbonate is $p_B^n$,
   and the probability of missing both andesite and basalt is $p_C^n$.
   Removing these double-counted events:
   \[
@@ -344,7 +344,7 @@ You should get ten broadly similar looking box plots.
 \begin{script}
 ABC <- function(n,pA,pB,pC){
   if (n<3){   # samples of fewer than 3 clasts
-    p <- 0    # are definitely incomplete
+    p <- 1    # are definitely incomplete
   } else {
     p <- (1-pA)^n + (1-pB)^n + (1-pC)^n - pA^n - pB^n - pC^n
   }
@@ -358,14 +358,16 @@ values of $n$:
 
 \begin{console}
 > ABC(n=10,pA=0.3,pB=0.2,pC=0.5)
-[1] 0.8634136
+[1] 0.8643843
 > ABC(n=20,pA=0.3,pB=0.2,pC=0.5)
-[1] 0.9876719
+[1] 0.9876729
 > ABC(n=14,pA=0.3,pB=0.2,pC=0.5)
-[1] 0.9491764
+[1] 0.9492374
+> ABC(n=15,pA=0.3,pB=0.2,pC=0.5)
+[1] 0.9600681
 \end{console}
 
-In conclusion, we need to collect at least 14 clasts to have 95\%
+In conclusion, we need to collect at least 15 clasts to have 95\%
 certainty that all lithologies are represented in our sample.
 
 \item Using Equation~\ref{eq:totalBayes}:
@@ -481,7 +483,7 @@ hypothesis is rejected. Equivalently:
 [1] 0.03245432
 \end{console}
 
-\noindent which is half of the one-sided p-value and less than
+\noindent which is half of the two-sided p-value and less than
 0.05. The one-sided hypothesis is more powerful than the two-sided
 version, leading to rejection of $H_0$. Thus the one-sided and
 two-sided hypothesis tests lead to different conclusions for the same
@@ -618,7 +620,7 @@ The probability that it contains 41 to 60 fission tracks is:
 \end{console}
 
 \noindent where \texttt{T} is the `time base', corresponding to the
-number of years. $H_0$ is rejected on a 95\% confidence level, and so
+number of tonnes. $H_0$ is rejected on a 95\% confidence level, and so
 it would be best to cease operations and abandon the mining
 site. Instead of using the number of diamonds per tonne to define
 $\lambda$, we can also use the number of diamonds per 10 tonnes:
@@ -699,7 +701,7 @@ Results will vary slightly due to the randomness of \texttt{rpois}.
   = 4.34$ml, so that $\mu = 754.34$\,ml. Using \texttt{R}:
 
 \begin{console}
-> qnorm(p=0.985,mu=750,sd=2)
+> qnorm(p=0.985,mean=750,sd=2)
 [1] 754.3402
 \end{console}
   
@@ -724,7 +726,13 @@ Results will vary slightly due to the randomness of \texttt{rpois}.
   deviations below the mean. Using Table~\ref{tab:normal}, the
   probability of observing a value of up to 0.25 standard deviations
   below the mean is 40\%. The exact value (given by
-  \texttt{ppois(61,lambda=64)}) is 38.5\%.
+  \texttt{ppois(61,lambda=64)}) is 38.5\%. Part of this discrepancy
+  is caused by the discrete nature of the Poisson distribution:
+  $k<62$ is equivalent to $k\leq{61}$. Evaluating the normal
+  approximation halfway between these two values, at 61.5 (i.e.,
+  0.3125 standard deviations below the mean), gives a probability of
+  37.7\% (\texttt{pnorm(61.5,mean=64,sd=8)}), which is closer to the
+  exact value.
 
 \item Here we need to evaluate the bivariate normal likelihood
   (equation~\ref{eq:2dgauss}). Unfortunately, this function is not
@@ -732,7 +740,7 @@ Results will vary slightly due to the randomness of \texttt{rpois}.
 
 \begin{script}
 dmvnorm <- function(vec,mu=rep(0,2),sigma=diag(2)){
-  num <- exp(0.5 * t(vec - mu) %*% solve(sigma) %*% (vec - mu))
+  num <- exp(-0.5 * t(vec - mu) %*% solve(sigma) %*% (vec - mu))
   den <- 2*pi*sqrt(det(sigma))
   return(num/den)
 }
@@ -756,9 +764,11 @@ dY <- dmvnorm(Y,mu=muY,sigma=SigmaY)
 
 \begin{console}
 > dX
-[1,] 0.1855463
+           [,1]
+[1,] 0.06825868
 > dY
-[1,] 0.1511973
+           [,1]
+[1,] 0.01675314
 \end{console}
 
 So outcome $X$ is more likely than outcome $Y$. 
@@ -795,10 +805,17 @@ So outcome $X$ is more likely than outcome $Y$.
     \left(\frac{s[y]}{y}\right)^2
 \]
 \noindent where $z$ is density, $x$ is mass and $y$ is volume. Thus
-$s[\mbox{density}(A)] =
-\frac{105}{36}\sqrt{\left(\frac{2}{105}\right)^2+\left(\frac{0.15}{36}\right)^2}=0.057$~g/cm\textsuperscript{3}
-and $s[\mbox{density}(B)] =
-\frac{30}{10}\sqrt{\left(\frac{2.5}{30}\right)^2+\left(\frac{0.4}{10}\right)^2}=0.277$~g/cm\textsuperscript{3}.
+\[
+s[\mbox{density}(A)] =
+\frac{105}{36}\sqrt{\left(\frac{2}{105}\right)^2+\left(\frac{0.15}{36}\right)^2}=0.057
+\mbox{~g/cm}^3}
+  \]
+and
+\[
+s[\mbox{density}(B)] =
+\frac{30}{10}\sqrt{\left(\frac{2.5}{30}\right)^2+\left(\frac{0.4}{10}\right)^2}
+= 0.277\mbox{~g/cm}^3.
+\]
 \item The 95\% confidence intervals for the two densities are
   approximately 2$\times$ their standard deviations. So for sample A,
   the 95\% confidence interval is
@@ -1042,17 +1059,17 @@ X-squared = 8, df = 4, p-value = 0.09158
   ranks for the natural diamonds is $w = 1 + 3 + 4 + 8 + 9 + 10 + 11 =
   46$.  This is a two-sided test, so we must evaluate the null
   distribution at $\alpha=0.025$.  Using Table~\ref{tab:w0.025}, the
-  rejection region is $R=\{w<{38}\}$. $46\notin{R}$, so we cannot
+  rejection region is $R=\{w\leq{38}\}$. $46\notin{R}$, so we cannot
   reject the null hypothesis. There is no discernable quality
   difference between the two diamond varieties. Using \texttt{R}:
 
 \begin{console}
 > diamonds <- c('N','S','N','N','S','S','S','N',
-                'N','N','N','S','S','S','S','S')
+                'N','N','N','S','S','S','S')
 > wilcox.test(x=which('N'==diamonds),
               y=which('S'==diamonds))
 ...
-> W = 18, p-value = 0.1738
+W = 18, p-value = 0.281
 \end{console}
 
 Note that the test statistic (\texttt{W = 18}) does \emph{not} equal
@@ -1071,7 +1088,7 @@ paper used the unadjusted sum of the ranks but subsequent tables
 subtracted the minimum.
 \end{console}
 
-For the diamond example, $m=7$, so that $18 + m(m+2)/2 = 46$, which
+For the diamond example, $m=7$, so that $18 + m(m+1)/2 = 46$, which
 equals the manually calculated rank-sum.
 
 \item Comparing the t-test and Wilcoxon test:
@@ -1109,11 +1126,11 @@ for (i in 1:(ns-1)){        # loop through the rows
   for (j in (i+1):ns){      # loop through the columns
     KS <- ks.test(DZ[[i]],DZ[[j]])$statistic
     if (KS < minKS){
-      minKS <- KS           # update the least similar K-S values
+      minKS <- KS           # update the most similar K-S values
       mostsimilar <- c(i,j)
     }
     if (KS > maxKS){
-      maxKS <- KS           # update the most similar K-S values
+      maxKS <- KS           # update the least similar K-S values
       leastsimilar <- c(i,j)
     }
   }
@@ -1123,7 +1140,7 @@ for (i in 1:(ns-1)){        # loop through the rows
 Plotting the most similar and least similar pairs as Q-Q plots:
 
 \begin{script}[firstnumber=17]
-op <- par(mfrow=c(1,2)          # set up a two panel plot
+op <- par(mfrow=c(1,2))         # set up a two panel plot
 snames <- names(DZ)             # get the list of sample names
 ms1 <- snames[mostsimilar[1]]   # first sample name in similar pair
 ms2 <- snames[mostsimilar[2]]   # second sample name in similar pair
@@ -1146,13 +1163,13 @@ least similar samples are L and 8, whose K-S distance is 0.63.
 
 \item Inspecting the correlation matrix
   
-\begin{script}
+\begin{console}
 > cor(trees)
            Girth    Height    Volume
 Girth  1.0000000 0.5192801 0.9671194
 Height 0.5192801 1.0000000 0.5982497
 Volume 0.9671194 0.5982497 1.0000000
-\end{script}
+\end{console}
 
 \noindent shows that, among all three possible pairs of variables,
 \texttt{Girth} and \texttt{Volume} are most strongly correlated.
@@ -1232,18 +1249,23 @@ Y <- y/z
 
 Then query the spurious correlation coefficient:
 
-\begin{script}
+\begin{console}
 > cor(X,Y)
 [1] 0.891362
-\end{script}
+\end{console}
 
 \item Preparing the data:
 
 \begin{script}
 xy <- data.frame(x=c(10,20,28),sx=rep(1,3),
                  y=c(20,30,42),sy=rep(1,3),
-                 cov=c(0.9,0.9,-0.9))
+                 rXY=c(0.9,0.9,-0.9))
 \end{script}
+
+\noindent where the last column contains the error correlation
+coefficients, which is what \texttt{york} expects. Because
+$s[x_i]=s[y_i]=1$, these are equal to the covariances given in the
+exercise.
 
 Fitting the two models:
 
@@ -1299,9 +1321,9 @@ Counting the number of $4\times{4}$ and $8\times{8}$ boxes:
 
 \begin{console}
 > boxcount(fractures,size=4)
-[1] 1456
+[1] 5706
 > boxcount(fractures,size=8)
-[1] 662
+[1] 2639
 \end{console}
 
 Using \texttt{geostats}' \texttt{fractaldim()} function:
@@ -1310,7 +1332,7 @@ Using \texttt{geostats}' \texttt{fractaldim()} function:
 > fit <- fractaldim(fractures)
 > fit$coef[2]
 log(size) 
--1.541701
+-1.536769
 \end{console}
 
 \item Extract the last 50 years worth of data from the
@@ -1319,7 +1341,7 @@ log(size)
 \begin{script}
 ny <- 50                           # number of years
 lastyear <- max(declustered$year)  # 2016
-firstyear <- lastyear-ny           # 1967
+firstyear <- lastyear-ny           # 1966
 recent <- (declustered$year>firstyear) & (declustered$year<=lastyear)
 dat <- declustered$mag[recent]     # magnitudes of recent earthquakes
 \end{script}
@@ -1337,6 +1359,7 @@ Giving a value for $\log_{10}[N/N_\circ]$ of
 
 \begin{console}
 > lf6
+        1 
 -2.705345 
 \end{console}
 
@@ -1439,7 +1462,7 @@ plot(x=1:K,y=ss,type='b')            # plot as both lines and points
 \begin{minipage}[t][][t]{.65\linewidth}
   \captionof{figure}{Evaluating the within-cluster sum-of-squares
     ($ss$) of the k-means algorithm for different numbers of clusters.
-    The $ss$-misfit drops off very quicky before making an `elbow' at
+    The $ss$-misfit drops off very quickly before making an `elbow' at
     $k=3$ clusters. Hence we cannot justify more than 3 clusters.\medskip}
   \label{fig:elbow}
 \end{minipage}
@@ -1497,10 +1520,10 @@ Count the number of misclassified \texttt{training} data:
 
 \begin{console}
 > sum(pr$class != training$affinity)
-[1] 60
+[1] 59
 \end{console}
 
-So 60 of the 646 training samples were misclassified (9\%).
+So 59 of the 646 training samples were misclassified (9\%).
 
 \item\label{it:sol-LDA-test} Classifying \texttt{geostats}'
   \texttt{test} data with the \texttt{ld} model developed in
@@ -1514,23 +1537,24 @@ Count the number of misclassified \texttt{test} data:
 
 \begin{console}
 > sum(pr.test$class != test$affinity)
-[1] 32
+[1] 29
 \end{console}
 
-So 32 out of 147 of the \texttt{test} data were misclassified (21\%).
+So 29 out of 147 of the \texttt{test} data were misclassified (20\%).
 Unsurprisingly, this is higher than the misclassification rate of the
 \texttt{training} data. Inspecting the results in some more detail:
 
 \begin{console}
 > table(pr.test$class,test$affinity)
        IAB MORB OIB
-  IAB   48    2   1
-  MORB  12   16   8
-  OIB    4    5  51
+  IAB   49    2   1
+  MORB  11   16   6
+  OIB    4    5  53
 \end{console}
 
-This shows that the misclassification rates are similar for all three
-tectonic affinities.
+This shows that the misclassification rates differ between the three
+tectonic affinities: 15 out of 64 IABs (23\%), 7 out of 23 MORBs
+(30\%), and 7 out of 60 OIBs (12\%) were misclassified.
 
 \item Repeating the code of exercise~\ref{it:sol-LDA-training} but
   replacing \texttt{MASS} with \texttt{rpart} and \texttt{lda} with
@@ -1596,7 +1620,7 @@ rate of the \texttt{test} data by LDA.
 \item\label{it:sol-mpg2} Convert the data to litres/100km:
 
 \begin{console}
-> l100k <- 235/mtcars[,'mpg']
+> l100k <- 235.21/mtcars[,'mpg']
 \end{console}
 
 \item\label{it:sol-mpg3} Average the litres/100km:
@@ -1604,19 +1628,19 @@ rate of the \texttt{test} data by LDA.
 \begin{console}
 > avg.l100k <- mean(l100k)
 > avg.l100k
-[1] 12.7434
+[1] 12.75479
 \end{console}
 
 \item\label{it:sol-mpg4} Convert the arithmetic mean number of miles
   per gallon (from step~\ref{it:sol-mpg1}) to units of litre/100km.
 
 \begin{console}
-> avg.l100k.from.mpg <- 235/avg.mpg
+> avg.l100k.from.mpg <- 235.21/avg.mpg
 > avg.l100k.from.mpg
-[1] 11.697
+[1] 11.70745
 \end{console}
 
-\noindent which is \emph{not} equal to the 12.7434 litres/100km
+\noindent which is \emph{not} equal to the 12.75479 litres/100km
 obtained under step~\ref{it:sol-mpg3}. The difference is nearly 10\%.
 
 \item\label{it:sol-mpg5} Compute the geometric mean fuel consumption
@@ -1626,9 +1650,9 @@ obtained under step~\ref{it:sol-mpg3}. The difference is nearly 10\%.
 \begin{console}
 > geomean.mpg <- exp(mean(log(mtcars[,'mpg'])))
 > geomean.l100k <- exp(mean(log(l100k)))
-> geomean.l100k.from.mpg <- 235/geomean.mpg
+> geomean.l100k.from.mpg <- 235.21/geomean.mpg
 > c(geomean.l100k,geomean.l100k.from.mpg)
-[1] 12.20775 12.20775
+[1] 12.21866 12.21866
 \end{console}
 
 \noindent which is an altogether more sensible result than that
@@ -1663,7 +1687,7 @@ ternary(compositional.mean,add=TRUE,type='p',pch=22,bg='white')
 
 \item PCA is an unsupervised learning technique. So we don't need to
   know the tectonic affinities, which are stored in the first column
-  of the \texttt{training} data. Hence we split the \texttt{data} into
+  of the \texttt{test} data. Hence we split the \texttt{data} into
   two parts: the affinities and the data itself. The data is used for
   the PCA, and the affinities are used as labels to help us interpret
   the biplot:
@@ -1713,13 +1737,13 @@ Compare the fitted results with the true affinities:
 > sum(pr.training$class != training$affinity)
 [1] 48
 > sum(pr.test$class != test$affinity)
-[1] 19
+[1] 18
 \end{console}
 
 In contrast with the previous LDA results of
 Section~\ref{sec:sol-supervised}.\ref{it:sol-LDA-training}--\ref{it:sol-LDA-test},
 the logratio transformation has reduced the number of misclassified
-samples from 60 to 48 for the training data, and from 32 to 19 for the
+samples from 59 to 48 for the training data, and from 29 to 18 for the
 test data.
 
 \end{enumerate}
@@ -1796,16 +1820,18 @@ Querying the mean vectors at the console:
 
 \begin{console}
 > mF1
-[1] -157.67178   69.08943
+          [,1]     [,2]
+[1,] -157.6718 69.08943
 > mF2
-[1] 19.19848 11.21677
+         [,1]     [,2]
+[1,] 19.19848 11.21677
 \end{console}
 
 The difference between the strikes and dips is -176.9$^\circ$ and
 57.9$^\circ$, respectively.
 
 \item The same \texttt{Rbar} function that was used for the circular
-  data in Section~\ref{sec:ex-directional}.\ref{it:Rbar} can also be
+  data in Section~\ref{sec:R-directional}.\ref{it:Rbar} can also be
   used to calculating the concentration parameter ($\bar{R}$) of
   spherical data. For the \texttt{palaeomag} data:
 
@@ -1841,7 +1867,7 @@ Y <- hills$Y
 Z <- hills$Z
 \end{script}
 
-Fit the four semivariogram models:
+Fit the three semivariogram models:
 
 \begin{script}[firstnumber=4]
 op <- par(mfrow=c(1,3))
@@ -1869,7 +1895,7 @@ mixture.
 
 \begin{console}
 > kriging(x=X,y=Y,z=Z,xi=0,yi=0,svm=normodel)
-[1] 538.1133
+[1] 538.144
 \end{console}
 
 \noindent and the standard error:
@@ -1877,7 +1903,7 @@ mixture.
 \begin{console}
 > v <- kriging(x=X,y=Y,z=Z,xi=0,yi=0,svm=normodel,err=TRUE)
 > sqrt(v)
-[1] 6.180623
+[1] 6.431347
 \end{console}
 
 Hence the elevation estimate at $\{x=0,y=0\}$ is $538 \pm 6$~m.
@@ -1923,7 +1949,7 @@ colourplot(X=X,Y=Y,x=xi,y=yi,z=exp(zsph-zexp),colspec=grey.colors,
 \end{script}
 
 \noindent which exponentiates the log-contrasts to yield the ratio of
-the Zn-concentations estimated using the spherical and exponential
+the Zn-concentrations estimated using the spherical and exponential
 semivariogram models.
 
 \noindent\begin{minipage}[t][][b]{.6\linewidth}
@@ -1937,7 +1963,7 @@ semivariogram models.
     densely sampled areas. In more sparsely sampled parts of the
     contour plot, and especially near the edges, the disagreement
     between the spherical and exponential models increases to up to
-    $40\%$.}
+    $35\%$.}
 \end{minipage}
 
 \end{enumerate}

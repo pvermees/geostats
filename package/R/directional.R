@@ -77,7 +77,7 @@ circle.points <- function(a,degrees=FALSE,...){
 #' @param mu scalar containing the mean direction
 #' @param kappa scalar containing the concentration parameter
 #' @param degrees \code{TRUE} for degrees, \code{FALSE} for radians
-#' @return a scalar or vector of the same length as \code{angles}
+#' @return a scalar or vector of the same length as \code{a}
 #' @examples
 #' plot(x=c(-1,1.2),y=c(-1,1.2),type='n',
 #'      axes=FALSE,ann=FALSE,bty='n',asp=1)
@@ -123,7 +123,7 @@ meanorientation <- function(trd,plg=0,option=1,degrees=FALSE){
 #'     \code{degrees=TRUE}) or between 0 and \eqn{2\pi} (if
 #'     \code{degrees=FALSE}).
 #' @param plg (optional) plunge angle, in degrees, between 0 and 90
-#'     (if \code{degrees=TRUE}) or between 0 and \eqn{2\pi} (if
+#'     (if \code{degrees=TRUE}) or between 0 and \eqn{\pi/2} (if
 #'     \code{degrees=FALSE}).
 #' @param degrees \code{TRUE} for degrees, \code{FALSE} for radians
 #' @param option scalar. If \code{option=0}, then \code{plg} is
@@ -137,8 +137,11 @@ meanorientation <- function(trd,plg=0,option=1,degrees=FALSE){
 #'     summation. This is the right thing to do for orientation data
 #'     in which, for example, an angle of 45 degrees is equivalent to
 #'     an angle of 225 degrees.
-#' @return a scalar of 2-element vector with the mean orientation,
-#'     either in radians (if \code{degrees=FALSE}), or in degrees.
+#' @return a scalar or 2-element vector with the mean orientation,
+#'     either in radians (if \code{degrees=FALSE}), or in degrees. The
+#'     mean trend (or strike, or longitude) is returned as a value
+#'     between -180 and +180 degrees (or between \eqn{-\pi} and
+#'     \eqn{+\pi} radians).
 #' @examples
 #' data(striations,package='geostats')
 #' meanangle(striations,degrees=TRUE)
@@ -149,6 +152,7 @@ meanangle <- function(trd,plg=0,option=0,degrees=FALSE,orientation=FALSE){
     } else {
         out <- vectorsum(trd=trd,plg=plg,option=option,degrees=degrees,Rbar=FALSE)
     }
+    out
 }
 
 #' @title calculate \eqn{\bar{R}}
@@ -159,7 +163,7 @@ meanangle <- function(trd,plg=0,option=0,degrees=FALSE,orientation=FALSE){
 #'     \code{degrees=TRUE}) or between 0 and \eqn{2\pi} (if
 #'     \code{degrees=FALSE}).
 #' @param plg (optional) plunge angle, in degrees, between 0 and 90
-#'     (if \code{degrees=TRUE}) or between 0 and \eqn{2\pi} (if
+#'     (if \code{degrees=TRUE}) or between 0 and \eqn{\pi/2} (if
 #'     \code{degrees=FALSE}).
 #' @param degrees \code{TRUE} for degrees, \code{FALSE} for radians
 #' @param option scalar. If \code{option=0}, then \code{plg} is
@@ -232,7 +236,7 @@ coord2angle <- function(x,y,z=0,option=0,degrees=FALSE){
     } else if (option==2){
         out <- cbind(atan2(-x,y),asin(z))
     } else {
-        out <- cbind(atan2(x,z),asin(y))
+        out <- cbind(atan2(x,-z),asin(y))
     }
     if (degrees) return(out*180/pi)
     else return(out)

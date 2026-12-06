@@ -133,7 +133,7 @@ $P(k=2)$ & 0.0439 & 0.0669 & 0.0779 & 0.0812 & 0.0827 & 0.0836 & 0.0839 & 0.0842
 \end{tabular}
 \captionof{table}{Binomial probability of 2 successes after $n$ trials
   for different values of $p$, where $np=5$. In the limit of $n
-  \rightarrow{\infty}$ and $p \rightarrow{0}$, the cumulative
+  \rightarrow{\infty}$ and $p \rightarrow{0}$, the
   probability $P(k=2)$ converges to a value of 0.0842. This equals the
   probability of 2 successes under a Poisson distribution with
   $\lambda = 5$.}
@@ -162,7 +162,7 @@ to $\lambda$ and set it to zero:
 
 Alternatively, we can also maximise the \textbf{log-likelihood}:
 \begin{equation}
-  \mathcal{LL}(\lambda|k) = k \ln[\lambda] - \lambda - \sum\limits_{i=1}^{k}i
+  \mathcal{LL}(\lambda|k) = k \ln[\lambda] - \lambda - \sum\limits_{i=1}^{k}\ln[i]
   \label{eq:poisLL}
 \end{equation}
 
@@ -234,7 +234,7 @@ way as for binomial variables (Section~\ref{sec:binomH}). For example:
   \begin{tabular}{c@{~}c@{~}c@{~}c@{~}c@{~}c@{~}c@{~}c@{~}c@{~}c@{~}c@{~}c}
     k & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & \textit{9} & 10 \\ \hline
     $P(T=k)$ & 0.030 & 0.106 & 0.185 & 0.216 & 0.189 &
-    0.132 & 0.077 & 0.038 & 0.017 & \textit{0.007} & 0.002 \\
+    0.132 & 0.077 & 0.039 & 0.017 & \textit{0.007} & 0.002 \\
     $P({T}\geq{k})$ & 1.000 & 0.970 & 0.864 & 0.679 & 0.463 &
     0.275 & 0.142 & 0.065 & 0.027 & \textit{0.010} & 0.003 \\
   \end{tabular}
@@ -248,7 +248,7 @@ way as for binomial variables (Section~\ref{sec:binomH}). For example:
     k & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & \textbf{8} &
     \textbf{\textit{9}} & \textbf{10} \\ \hline
     $P(T=k)$ & 0.030 & 0.106 & 0.185 & 0.216 & 0.189 &
-    0.132 & 0.077 & 0.038 & 0.017 & \textit{0.007} & 0.002 \\
+    0.132 & 0.077 & 0.039 & 0.017 & \textit{0.007} & 0.002 \\
     $P({T}\geq{k})$ & 1.000 & 0.970 & 0.864 & 0.679 & 0.463 &
     0.275 & 0.142 & 0.065 & \textbf{0.027} & \textbf{\textit{0.010}} &
     \textbf{0.003} \\
@@ -270,8 +270,10 @@ Displaying the rejection region graphically:
     distribution with $\lambda=3.5$. The rejection region is marked in
     black on a).  The horizontal dotted line in b) shows the
     $1-\alpha=0.95$ mark. The horizontal dashed line in the CDF marks
-    the cumulative probability for $k=9$, which is greater than the
-    0.95 cutoff. Therefore the one-sided null hypothesis is rejected.}
+    the cumulative probability for $k=9$. The probability of
+    observing $k\geq{9}$ is $P(T\geq{9})=1-F(8)=0.010$, which is less
+    than $\alpha=0.05$. Therefore the one-sided null hypothesis is
+    rejected.}
   \label{fig:poishyp}
 \end{minipage}
 
@@ -307,10 +309,10 @@ error is not $\alpha$ but $1-(1-\alpha)^{48}=0.915$.\medskip
 
 In other words, there is a 91.5\% chance of committing a type-I error
 when performing 48 simultaneous tests. One way to address this issue
-is to reduce the confidence level of the hypothesis test from $\alpha$
+is to reduce the significance level of the hypothesis test from $\alpha$
 to $\alpha/N$, where $N$ equals the number of tests.  This is called a
 \textbf{Bonferroni correction}. In the case of our zircon example, the
-confidence level would be reduced from $\alpha=0.05$ to
+significance level would be reduced from $\alpha=0.05$ to
 $\alpha=0.05/48=0.00104$ ($1-\alpha=0.99896$).  It turns out that the
 99.896 percentile of a Poisson distribution with parameter
 $\lambda=3.5$ is 10. So the observed outcome of $k=9$ zircons in the
@@ -356,7 +358,7 @@ years. \medskip
 \begin{minipage}[t][][t]{.4\textwidth}
   \captionof{figure}{95\% confidence interval for the Poisson
     parameter $\lambda$ given a single observation of $k=5$ events.
-    The lower ($p=1.62$, grey) and upper ($p=11.67$) limits of the
+    The lower ($\lambda=1.62$, grey) and upper ($\lambda=11.67$) limits of the
     confidence interval are shown as a) PMFs and b) CDFs. Dotted
     horizontal lines mark the 0.025 and 0.975 confidence levels.}
   \label{fig:poisci}
@@ -383,7 +385,7 @@ intervals are drawn, it is inevitable that some of these do not
 include the true parameter value. In fact it would be suspicious if
 all the error bars overlapped with the long term average.\medskip
 
-With a confidence level of $\alpha=0.05$, there should be a 5\%
+With a significance level of $\alpha=0.05$, there should be a 5\%
 chance of committing a type-I error.  Therefore, we would expect 5\%
 of the samples to be rejected, and 5\% of the error bars to exclude
 the true parameter value. The observed number of rejected samples

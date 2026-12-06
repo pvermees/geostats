@@ -56,7 +56,7 @@
 \contentsline {chapter}{\numberline {11}Fractals and chaos}{101}{chapter.11}%
 \contentsline {section}{\numberline {11.1}Power law distributions}{102}{section.11.1}%
 \contentsline {section}{\numberline {11.2}How long is the coast of Britain?}{103}{section.11.2}%
-\contentsline {section}{\numberline {11.3}Fractals}{105}{section.11.3}%
+\contentsline {section}{\numberline {11.3}Fractals}{106}{section.11.3}%
 \contentsline {section}{\numberline {11.4}Chaos}{108}{section.11.4}%
 \contentsline {chapter}{\numberline {12}Unsupervised learning}{111}{chapter.12}%
 \contentsline {section}{\numberline {12.1}Principal Component Analysis}{111}{section.12.1}%
@@ -127,10 +127,10 @@
 \contentsline {section}{\numberline {19.8}Error propagation}{208}{section.19.8}%
 \contentsline {section}{\numberline {19.9}Comparing distributions}{210}{section.19.9}%
 \contentsline {section}{\numberline {19.10}Regression}{214}{section.19.10}%
-\contentsline {section}{\numberline {19.11}Fractals and chaos}{215}{section.19.11}%
-\contentsline {section}{\numberline {19.12}Unsupervised learning}{217}{section.19.12}%
+\contentsline {section}{\numberline {19.11}Fractals and chaos}{216}{section.19.11}%
+\contentsline {section}{\numberline {19.12}Unsupervised learning}{218}{section.19.12}%
 \contentsline {section}{\numberline {19.13}Supervised learning}{219}{section.19.13}%
-\contentsline {section}{\numberline {19.14}Compositional data}{220}{section.19.14}%
-\contentsline {section}{\numberline {19.15}Directional data}{222}{section.19.15}%
+\contentsline {section}{\numberline {19.14}Compositional data}{221}{section.19.14}%
+\contentsline {section}{\numberline {19.15}Directional data}{223}{section.19.15}%
 \contentsline {section}{\numberline {19.16}Spatial data}{224}{section.19.16}%
 \contentsline {chapter}{\numberline {20}Tables}{227}{chapter.20}%

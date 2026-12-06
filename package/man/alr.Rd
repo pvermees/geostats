@@ -7,15 +7,19 @@
 alr(dat, inverse = FALSE)
 }
 \arguments{
-\item{dat}{an \eqn{n} column data frame or matrix}
+\item{dat}{an \eqn{m \times n} data frame or matrix (or an
+\eqn{n}-element vector), in which each of the \eqn{m} rows is
+a composition with \eqn{n} components (if
+\code{inverse=FALSE}) or a vector of \eqn{n} logratios (if
+\code{inverse=TRUE}).}
 
 \item{inverse}{if \code{TRUE}, applies the inverse alr
 tranformation}
 }
 \value{
-If \code{inverse=FALSE}, returns an \eqn{(n-1) \times m}
-    matrix of logratios; otherwise returns an \eqn{(n+1) \times m}
-    matrix of compositional data whose columns add up to 1.
+If \code{inverse=FALSE}, returns an \eqn{m \times (n-1)}
+    matrix of logratios; otherwise returns an \eqn{m \times (n+1)}
+    matrix of compositional data whose rows add up to 1.
 }
 \description{
 Maps compositional data from an \eqn{n}-dimensional

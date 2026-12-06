@@ -12,7 +12,7 @@ meanangle(trd, plg = 0, option = 0, degrees = FALSE, orientation = FALSE)
 \code{degrees=FALSE}).}
 
 \item{plg}{(optional) plunge angle, in degrees, between 0 and 90
-(if \code{degrees=TRUE}) or between 0 and \eqn{2\pi} (if
+(if \code{degrees=TRUE}) or between 0 and \eqn{\pi/2} (if
 \code{degrees=FALSE}).}
 
 \item{option}{scalar. If \code{option=0}, then \code{plg} is
@@ -31,8 +31,11 @@ in which, for example, an angle of 45 degrees is equivalent to
 an angle of 225 degrees.}
 }
 \value{
-a scalar of 2-element vector with the mean orientation,
-    either in radians (if \code{degrees=FALSE}), or in degrees.
+a scalar or 2-element vector with the mean orientation,
+    either in radians (if \code{degrees=FALSE}), or in degrees. The
+    mean trend (or strike, or longitude) is returned as a value
+    between -180 and +180 degrees (or between \eqn{-\pi} and
+    \eqn{+\pi} radians).
 }
 \description{
 Computes the vector mean of a collection of circular
