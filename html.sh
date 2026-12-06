@@ -7,7 +7,8 @@
 #
 # The conversion happens in a temporary copy of latex/ and figures/, so
 # the sources are never modified. In that copy:
-#  - the PDF figures are converted to SVG, which browsers can display;
+#  - the PDF figures are converted to (compacted) SVG, which browsers
+#    can display;
 #  - the dice (\Cube from ifsym) become Unicode die faces and the custom
 #    \bbordermatrix becomes standard arrays, so MathJax can render them;
 # make4ht then writes one HTML page per chapter, with MathJax equations.
@@ -28,6 +29,63 @@ echo "Converting figures to SVG ..."
 for f in "$BUILD"/figures/*.pdf; do
     pdftocairo -svg "$f" "${f%.pdf}.svg"
 done
+python3 - "$BUILD"/figures/*.svg <<'PYTHON'
+import re, sys
+
+# pdftocairo writes verbose SVG: shrink it (to about 40%) without visible
+# change by rounding coordinates to 0.01 pt and moving the style attributes
+# that are repeated on every element into CSS classes
+NUM = re.compile(r'-?\d+\.?\d*(?:e-?\d+)?')
+PRES = ('fill', 'fill-rule', 'fill-opacity', 'stroke', 'stroke-width',
+        'stroke-linecap', 'stroke-linejoin', 'stroke-opacity',
+        'stroke-miterlimit', 'stroke-dasharray', 'stroke-dashoffset')
+ATTR = re.compile(r'\s([a-zA-Z:-]+)="([^"]*)"')
+
+def fmt(m):
+    s = ('%.2f' % round(float(m.group(0)), 2)).rstrip('0').rstrip('.')
+    if s in ('-0', ''): s = '0'
+    if s.startswith('0.'): s = s[1:]
+    elif s.startswith('-0.'): s = '-' + s[2:]
+    return s
+
+def pathdata(d):
+    d = NUM.sub(fmt, d)
+    d = re.sub(r'\s*([A-Za-z])\s*', r'\1', d)
+    d = re.sub(r' (?=-)', '', d)
+    d = re.sub(r'(\.\d+) (?=\.)', r'\1', d)
+    return d.strip()
+
+def colour(v):
+    m = re.fullmatch(r'rgb\(([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)%\)', v)
+    if not m: return v
+    return '#%02x%02x%02x' % tuple(round(float(x) * 2.55) for x in m.groups())
+
+def minify(s):
+    classes = {}
+    def element(m):
+        tag, attrs, end = m.group(1), m.group(2), m.group(3)
+        style, keep = [], []
+        for k, v in ATTR.findall(' ' + attrs):
+            if k in PRES:
+                style.append('%s:%s' % (k, colour(v)))
+            elif k == 'd':
+                keep.append('d="%s"' % pathdata(v))
+            else:
+                keep.append('%s="%s"' % (k, v))
+        if style:
+            c = classes.setdefault(';'.join(style), 'c%d' % len(classes))
+            keep.insert(0, 'class="%s"' % c)
+        return '<%s %s%s>' % (tag, ' '.join(keep), end)
+    s = re.sub(r'<(path|use|rect|g|circle|line|polyline|polygon|image)\s([^>]*?)\s*(/?)>',
+               element, s)
+    s = re.sub(r'>\s+<', '><', s)
+    css = ''.join('.%s{%s}' % (c, k) for k, c in classes.items())
+    return re.sub(r'(<svg[^>]*>)', r'\1<style>' + css.replace('\\', r'\\') + '</style>', s, count=1)
+
+for f in sys.argv[1:]:
+    s = open(f, encoding='utf-8').read()
+    open(f, 'w', encoding='utf-8').write(minify(s))
+PYTHON
 
 python3 - "$BUILD"/latex/*.tex <<'PYTHON'
 import re, sys, pathlib
