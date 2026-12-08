@@ -56,7 +56,7 @@
 \contentsline {chapter}{\numberline {11}Fractals and chaos}{101}{chapter.11}%
 \contentsline {section}{\numberline {11.1}Power law distributions}{102}{section.11.1}%
 \contentsline {section}{\numberline {11.2}How long is the coast of Britain?}{103}{section.11.2}%
-\contentsline {section}{\numberline {11.3}Fractals}{106}{section.11.3}%
+\contentsline {section}{\numberline {11.3}Fractals}{105}{section.11.3}%
 \contentsline {section}{\numberline {11.4}Chaos}{108}{section.11.4}%
 \contentsline {chapter}{\numberline {12}Unsupervised learning}{111}{chapter.12}%
 \contentsline {section}{\numberline {12.1}Principal Component Analysis}{111}{section.12.1}%
